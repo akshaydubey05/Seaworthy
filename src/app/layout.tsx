@@ -1,13 +1,14 @@
 import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, Instrument_Sans } from "next/font/google";
+import { Bricolage_Grotesque, DM_Mono } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const instrumentSans = Instrument_Sans({
+const bricolage = Bricolage_Grotesque({
   variable: "--font-instrument-sans",
   subsets: ["latin"],
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 const dmMono = DM_Mono({
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#121614",
+  themeColor: "#0b0d10",
 };
 
 const clerkEnabled = Boolean(
@@ -56,21 +57,33 @@ const clerkEnabled = Boolean(
 
 const clerkAppearance = {
   variables: {
-    colorPrimary: "#96b397",
-    colorBackground: "#171d19",
-    colorText: "#f2f5f1",
-    colorTextSecondary: "#a3aca5",
-    colorInputBackground: "#0f1411",
-    colorInputText: "#f2f5f1",
-    colorDanger: "#ff9696",
-    colorSuccess: "#95b095",
+    colorPrimary: "#c8f36a",
+    colorBackground: "#12161b",
+    colorText: "#eef2f6",
+    colorTextSecondary: "#8b98a5",
+    colorInputBackground: "#0b0d10",
+    colorInputText: "#eef2f6",
+    colorDanger: "#ff7b72",
+    colorSuccess: "#c8f36a",
     borderRadius: "14px",
     fontFamily: "var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif",
   },
   elements: {
-    card: "shadow-[0_30px_100px_rgba(0,0,0,0.45)] border border-[rgba(236,241,236,0.12)]",
-    headerTitle: "tracking-[-0.03em]",
-    formButtonPrimary: "bg-[#96b397] text-[#131813] hover:bg-[#aec6af]",
+    rootBox: "w-full",
+    card: "shadow-none border border-[rgba(173,186,199,0.14)] bg-[#12161b]/90 backdrop-blur-xl",
+    headerTitle: "tracking-[-0.03em] text-[#eef2f6]",
+    headerSubtitle: "text-[#8b98a5]",
+    socialButtonsBlockButton: "border-[rgba(173,186,199,0.16)] bg-white/[0.02] hover:bg-white/[0.05] text-[#eef2f6]",
+    formFieldLabel: "text-[#8b98a5]",
+    formFieldInput: "bg-[#0b0d10] border-[rgba(173,186,199,0.16)] text-[#eef2f6]",
+    formButtonPrimary: "bg-[#c8f36a] text-[#0b0d10] hover:bg-[#daf77f] font-semibold normal-case tracking-normal",
+    footerActionLink: "text-[#c8f36a] hover:text-[#daf77f]",
+    identityPreviewText: "text-[#eef2f6]",
+    identityPreviewEditButton: "text-[#c8f36a]",
+    formFieldInputShowPasswordButton: "text-[#8b98a5] hover:text-[#eef2f6]",
+    dividerLine: "bg-[rgba(173,186,199,0.14)]",
+    dividerText: "text-[#8b98a5]",
+    alertText: "text-[#eef2f6]",
   },
 } as const;
 
@@ -83,7 +96,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   );
 
   return (
-    <html lang="en" className={`${instrumentSans.variable} ${dmMono.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${dmMono.variable}`}>
       <body>
         {clerkEnabled ? (
           <ClerkProvider appearance={clerkAppearance}>{content}</ClerkProvider>

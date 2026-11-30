@@ -22,7 +22,7 @@ function PlanBadge({ plan }: { plan: "free" | "pro" }) {
     <span
       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] ${
         plan === "pro"
-          ? "border-[rgba(149,176,149,0.35)] bg-[rgba(149,176,149,0.14)] text-[var(--accent-strong)]"
+          ? "border-[rgba(200,243,106,0.35)] bg-[rgba(200,243,106,0.12)] text-[var(--accent)]"
           : "border-[var(--line-strong)] bg-white/[0.04] text-[var(--muted)]"
       }`}
     >
@@ -86,7 +86,7 @@ async function DashboardContent() {
       </Suspense>
 
       {!dbConfigured && (
-        <div className="mb-6 flex items-start gap-3 rounded-xl border border-[rgba(227,194,122,0.25)] bg-[rgba(227,194,122,0.08)] px-4 py-3 text-sm text-[#e3c27a]">
+        <div className="mb-6 flex items-start gap-3 rounded-xl border border-[rgba(242,204,96,0.25)] bg-[rgba(242,204,96,0.08)] px-4 py-3 text-sm text-[var(--warn)]">
           <Database size={17} className="mt-0.5 shrink-0" />
           <span>
             <code className="font-mono">DATABASE_URL</code> is not set. Scan history is stored in a local file
@@ -127,7 +127,7 @@ async function DashboardContent() {
             hasCustomer={Boolean(planState.status)}
           />
           {planState.status === "past_due" && (
-            <p className="mt-3 text-[11px] leading-5 text-[#e3c27a]">
+            <p className="mt-3 text-[11px] leading-5 text-[var(--warn)]">
               The last payment failed. Pro stays on for a short grace period — update your card in the billing
               portal.
             </p>

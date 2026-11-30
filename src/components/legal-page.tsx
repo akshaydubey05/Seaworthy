@@ -23,7 +23,7 @@ export function LegalPage({
         <div className="card space-y-6 p-6 text-[15px] leading-7 text-[var(--muted)] sm:p-8">{children}</div>
         <p className="mt-6 text-xs leading-6 text-[var(--muted)]">
           Questions about this page? Email{" "}
-          <a className="underline decoration-[rgba(236,241,236,0.25)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.contactEmail)}>
+          <a className="underline decoration-[rgba(173,186,199,0.25)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.contactEmail)}>
             {site.contactEmail}
           </a>
           .

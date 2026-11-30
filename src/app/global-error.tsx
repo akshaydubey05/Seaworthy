@@ -15,14 +15,14 @@ export default function GlobalError({
           minHeight: "100vh",
           display: "grid",
           placeItems: "center",
-          background: "#0f1411",
+          background: "#0b0d10",
           color: "#f2f5f1",
           fontFamily: "system-ui, sans-serif",
           padding: "24px",
         }}
       >
         <main style={{ maxWidth: "560px" }}>
-          <p style={{ color: "#96b397", fontSize: "12px", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+          <p style={{ color: "#c8f36a", fontSize: "12px", letterSpacing: "0.08em", textTransform: "uppercase" }}>
             Seaworthy
           </p>
           <h1 style={{ fontSize: "2rem", fontWeight: 500, letterSpacing: "-0.03em", margin: "12px 0" }}>
@@ -43,8 +43,8 @@ export default function GlobalError({
               padding: "0 18px",
               borderRadius: "12px",
               border: 0,
-              background: "#96b397",
-              color: "#131813",
+              background: "#c8f36a",
+              color: "#0b0d10",
               fontWeight: 500,
               cursor: "pointer",
             }}

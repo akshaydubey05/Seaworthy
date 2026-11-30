@@ -94,7 +94,7 @@ async function ReportBody({ params }: { params: Promise<{ id: string }> }) {
       <div className="card mb-6 p-6 sm:p-7">
         <h2 className="mb-2 text-lg font-medium">Summary</h2>
         <p className="leading-7 text-[var(--muted)]">{scan.summary}</p>
-        <div className="mt-4 flex items-start gap-2 rounded-xl border border-[rgba(236,241,236,0.08)] bg-[rgba(255,255,255,0.02)] p-3 text-xs leading-6 text-[var(--muted)]">
+        <div className="mt-4 flex items-start gap-2 rounded-xl border border-[rgba(173,186,199,0.08)] bg-[rgba(255,255,255,0.02)] p-3 text-xs leading-6 text-[var(--muted)]">
           <Info size={14} className="mt-1 shrink-0" />
           <span>
             A finding is a signal from one public page, not proof of exploitability. <strong className="text-[var(--text)]/85">Exposure</strong> findings
@@ -152,10 +152,10 @@ async function ReportBody({ params }: { params: Promise<{ id: string }> }) {
         </section>
       )}
 
-      <footer className="mt-12 border-t border-[rgba(236,241,236,0.08)] pt-8 text-xs text-[var(--muted)]">
+      <footer className="mt-12 border-t border-[rgba(173,186,199,0.08)] pt-8 text-xs text-[var(--muted)]">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2 text-[var(--text)]">
-            <span className="grid h-6 w-6 place-items-center rounded-md bg-[var(--accent)] text-[#141814]">
+            <span className="grid h-6 w-6 place-items-center rounded-md bg-[var(--accent)] text-[#0b0d10]">
               <SeaworthyMark className="h-3.5 w-3.5" />
             </span>
             <span className="font-medium">Seaworthy</span>

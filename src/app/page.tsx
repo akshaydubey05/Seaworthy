@@ -47,9 +47,9 @@ export default function Home() {
       <RevealInit />
       <AmbientFx />
       <div className="bg-grid" aria-hidden="true" />
-      <div className="bg-glow drift top-[-220px] left-[52%] h-[560px] w-[560px] bg-[rgba(149,176,149,0.14)]" aria-hidden="true" />
-      <div className="bg-glow drift top-[680px] left-[-140px] h-[380px] w-[380px] bg-[rgba(149,176,149,0.07)]" style={{ ["--drift-delay" as string]: "-9s" }} aria-hidden="true" />
-      <div className="bg-glow drift top-[1600px] right-[-120px] h-[340px] w-[340px] bg-[rgba(255,255,255,0.04)]" style={{ ["--drift-delay" as string]: "-16s" }} aria-hidden="true" />
+      <div className="bg-glow drift top-[-220px] left-[52%] h-[560px] w-[560px] bg-[rgba(200,243,106,0.11)]" aria-hidden="true" />
+      <div className="bg-glow drift top-[680px] left-[-140px] h-[380px] w-[380px] bg-[rgba(125,211,252,0.07)]" style={{ ["--drift-delay" as string]: "-9s" }} aria-hidden="true" />
+      <div className="bg-glow drift top-[1600px] right-[-120px] h-[340px] w-[340px] bg-[rgba(200,243,106,0.05)]" style={{ ["--drift-delay" as string]: "-16s" }} aria-hidden="true" />
 
       <SiteHeader />
 
@@ -86,7 +86,7 @@ export default function Home() {
                 <div className="pointer-events-none absolute -right-16 -top-20 hidden lg:block" aria-hidden="true">
                   <Radar />
                 </div>
-                <div className="absolute -inset-8 -z-10 rounded-[36px] bg-[radial-gradient(closest-side,rgba(149,176,149,0.18),transparent)] blur-2xl" aria-hidden="true" />
+                <div className="absolute -inset-8 -z-10 rounded-[36px] bg-[radial-gradient(closest-side,rgba(200,243,106,0.14),transparent)] blur-2xl" aria-hidden="true" />
                 <div className="hero-sheen" aria-hidden="true" />
                 <ScanPanel />
               </div>
@@ -94,7 +94,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section-border border-b border-[rgba(236,241,236,0.08)] py-10 sm:py-12">
+        <section className="section-border border-b border-[rgba(173,186,199,0.08)] py-10 sm:py-12">
           <div className="container grid gap-8 sm:grid-cols-3 sm:gap-6" data-reveal>
             {stats.map((s) => (
               <div key={s.label}>
@@ -115,7 +115,7 @@ export default function Home() {
             <div className="grid gap-4 md:grid-cols-3">
               {steps.map((step, i) => (
                 <article key={step.title} className="card interactive-card p-6 sm:p-7" data-spotlight data-reveal style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}>
-                  <div className="mb-6 grid h-11 w-11 place-items-center rounded-xl border border-[rgba(236,241,236,0.12)] bg-white/[0.04] text-[var(--accent)] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                  <div className="mb-6 grid h-11 w-11 place-items-center rounded-xl border border-[rgba(200,243,106,0.18)] bg-[rgba(200,243,106,0.06)] text-[var(--accent)] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
                     <step.icon size={19} />
                   </div>
                   <div className="mb-2 font-mono text-xs text-[var(--muted)]">0{i + 1}</div>
@@ -140,8 +140,8 @@ export default function Home() {
               <div className="card overflow-hidden">
                 <ul className="grid sm:grid-cols-2">
                   {checks.map((item, i) => (
-                    <li key={item} className={`flex gap-3 p-5 text-[14px] leading-6 text-[color:var(--text)]/88 ${i < checks.length - 1 ? "border-b border-[rgba(236,241,236,0.08)]" : ""} ${i % 2 === 0 ? "sm:border-r sm:border-[rgba(236,241,236,0.08)]" : ""} ${i >= checks.length - 2 ? "sm:border-b-0" : ""}`}>
-                      <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[rgba(149,176,149,0.14)] text-[var(--accent)]">
+                    <li key={item} className={`flex gap-3 p-5 text-[14px] leading-6 text-[color:var(--text)]/88 ${i < checks.length - 1 ? "border-b border-[rgba(173,186,199,0.1)]" : ""} ${i % 2 === 0 ? "sm:border-r sm:border-[rgba(173,186,199,0.1)]" : ""} ${i >= checks.length - 2 ? "sm:border-b-0" : ""}`}>
+                      <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[rgba(200,243,106,0.12)] text-[var(--accent)]">
                         <BadgeCheck size={13} />
                       </span>
                       <span>{item}</span>
@@ -167,7 +167,7 @@ export default function Home() {
                   ["Needs validation", "A pattern worth checking with auth, repo, or runtime access.", "text-[var(--warn)]"],
                   ["Hardening", "Best-practice gaps like missing headers. Useful, not proof of a vulnerability.", "text-[var(--muted)]"],
                 ].map(([label, desc, tone]) => (
-                  <div key={label} className="border-t border-[rgba(236,241,236,0.1)] pt-4">
+                  <div key={label} className="border-t border-[rgba(173,186,199,0.12)] pt-4">
                     <div className={`font-mono text-xs tracking-[0.03em] ${tone}`}>{label}</div>
                     <div className="mt-1 text-sm leading-6 text-[var(--muted)]">{desc}</div>
                   </div>
@@ -268,8 +268,8 @@ export default function Home() {
                   primary: false,
                 },
               ].map((plan, i) => (
-                <article key={plan.name} data-spotlight data-reveal style={{ ["--reveal-delay" as string]: `${i * 90}ms` }} className={`card interactive-card p-6 sm:p-7 ${plan.primary ? "border-[rgba(149,176,149,0.34)] bg-[linear-gradient(180deg,rgba(149,176,149,0.13),rgba(255,255,255,0.02))] shadow-[0_30px_100px_rgba(149,176,149,0.08),0_24px_80px_rgba(0,0,0,0.28)]" : ""}`}>
-                  {plan.primary && <div className="mb-4 inline-flex rounded-full border border-[rgba(149,176,149,0.25)] bg-[rgba(149,176,149,0.1)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--accent-strong)]">Most useful</div>}
+                <article key={plan.name} data-spotlight data-reveal style={{ ["--reveal-delay" as string]: `${i * 90}ms` }} className={`card interactive-card p-6 sm:p-7 ${plan.primary ? "border-[rgba(200,243,106,0.3)] bg-[linear-gradient(180deg,rgba(200,243,106,0.1),rgba(255,255,255,0.015))] shadow-[0_30px_100px_rgba(200,243,106,0.06),0_24px_80px_rgba(0,0,0,0.3)]" : ""}`}>
+                  {plan.primary && <div className="mb-4 inline-flex rounded-full border border-[rgba(200,243,106,0.3)] bg-[rgba(200,243,106,0.1)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--accent)]">Most useful</div>}
                   <div className="mb-2 text-sm text-[var(--muted)]">{plan.name}</div>
                   <div className="mb-3 text-[2.6rem] font-medium leading-none tracking-[-0.04em]">{plan.price}</div>
                   <p className="mb-6 text-sm leading-6 text-[var(--muted)]">{plan.desc}</p>
@@ -321,14 +321,14 @@ export default function Home() {
         <div className="container flex flex-col gap-6 text-sm text-[var(--muted)] lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="mb-3 flex items-center gap-2.5 text-[var(--text)]">
-              <span className="grid h-7 w-7 place-items-center rounded-md bg-[linear-gradient(180deg,#b7cab7,var(--accent))] text-[#141814]">
+              <span className="grid h-7 w-7 place-items-center rounded-md bg-[linear-gradient(180deg,#daf77f,var(--accent))] text-[#0b0d10]">
                 <SeaworthyMark className="h-4 w-4" />
               </span>
               <span className="font-medium">Seaworthy</span>
             </div>
             <p className="max-w-[36rem] text-xs leading-6 text-[var(--muted)]">
               Built for AI-built apps. Security audit skill concepts adapted from Cloudflare&apos;s MIT-licensed
-              {" "}<a className="underline decoration-[rgba(236,241,236,0.25)] underline-offset-2 hover:text-[var(--text)]" href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noreferrer">security-audit-skill</a>
+              {" "}<a className="underline decoration-[rgba(173,186,199,0.3)] underline-offset-2 hover:text-[var(--text)]" href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noreferrer">security-audit-skill</a>
               {" "}with attribution. Cloudflare does not endorse Seaworthy.
             </p>
           </div>

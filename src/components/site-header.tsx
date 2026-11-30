@@ -16,13 +16,13 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="site-header sticky top-0 z-50 border-b border-[rgba(236,241,236,0.08)] bg-[#0f1411]/55 backdrop-blur-2xl backdrop-saturate-150 supports-[backdrop-filter]:bg-[#0f1411]/45">
+    <header className="site-header sticky top-0 z-50 border-b border-[rgba(173,186,199,0.1)] bg-[#0b0d10]/60 backdrop-blur-2xl backdrop-saturate-150 supports-[backdrop-filter]:bg-[#0b0d10]/50">
       <div className="container flex h-[72px] items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)} aria-label="Seaworthy home">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-[linear-gradient(180deg,#b7cab7,var(--accent))] text-[#141814] shadow-[0_8px_24px_rgba(149,176,149,0.22),inset_0_1px_0_rgba(255,255,255,0.45)]">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-[linear-gradient(180deg,#daf77f,var(--accent))] text-[#0b0d10] shadow-[0_8px_24px_rgba(200,243,106,0.2),inset_0_1px_0_rgba(255,255,255,0.5)]">
             <SeaworthyMark className="h-[18px] w-[18px]" />
           </span>
-          <span className="text-[15px] font-medium tracking-[-0.01em]">Seaworthy</span>
+          <span className="text-[15px] font-semibold tracking-[-0.02em]">Seaworthy</span>
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-7 text-sm text-[var(--muted)] md:flex">
@@ -55,7 +55,7 @@ export function SiteHeader() {
 
       <div
         id="mobile-nav"
-        className={`md:hidden overflow-hidden border-t border-[var(--line)] bg-[#0f1411]/88 backdrop-blur-xl transition-[max-height,opacity] duration-300 ${open ? "max-h-72 opacity-100" : "max-h-0 opacity-0 border-transparent"}`}
+        className={`md:hidden overflow-hidden border-t border-[var(--line)] bg-[#0b0d10]/92 backdrop-blur-xl transition-[max-height,opacity] duration-300 ${open ? "max-h-72 opacity-100" : "max-h-0 opacity-0 border-transparent"}`}
       >
         <nav aria-label="Mobile" className="container flex flex-col py-3">
           {links.map((l) => (

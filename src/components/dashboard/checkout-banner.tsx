@@ -14,8 +14,8 @@ export function CheckoutBanner() {
     <div
       className={`mb-6 flex items-start gap-3 rounded-xl border px-4 py-3 text-sm ${
         success
-          ? "border-[rgba(149,176,149,0.3)] bg-[rgba(149,176,149,0.1)] text-[var(--text)]"
-          : "border-[rgba(236,241,236,0.2)] bg-white/[0.03] text-[var(--muted)]"
+          ? "border-[rgba(200,243,106,0.3)] bg-[rgba(200,243,106,0.1)] text-[var(--text)]"
+          : "border-[rgba(173,186,199,0.2)] bg-white/[0.03] text-[var(--muted)]"
       }`}
       role="status"
     >

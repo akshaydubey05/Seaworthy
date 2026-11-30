@@ -82,7 +82,7 @@ export default function PrivacyPage() {
           We use access controls, encryption in transit, rate limiting, secret redaction in logs, and least-privilege
           infrastructure. No system is perfectly secure. If you believe you have found a vulnerability, please follow
           our{" "}
-          <a className="underline decoration-[rgba(236,241,236,0.25)] underline-offset-2 hover:text-[var(--text)]" href="/security">
+          <a className="underline decoration-[rgba(173,186,199,0.25)] underline-offset-2 hover:text-[var(--text)]" href="/security">
             responsible disclosure policy
           </a>
           .
@@ -100,7 +100,7 @@ export default function PrivacyPage() {
         <p>
           Depending on where you live, you may have rights to access, correct, delete, restrict, or export your personal
           data, and to object to certain processing. To make a request, email{" "}
-          <a className="underline decoration-[rgba(236,241,236,0.25)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.contactEmail)}>
+          <a className="underline decoration-[rgba(173,186,199,0.25)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.contactEmail)}>
             {site.contactEmail}
           </a>
           . We may need to verify your identity before acting.
@@ -128,11 +128,11 @@ export default function PrivacyPage() {
       <LegalSection title="12. Contact">
         <p>
           Privacy questions:{" "}
-          <a className="underline decoration-[rgba(236,241,236,0.25)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.contactEmail)}>
+          <a className="underline decoration-[rgba(173,186,199,0.25)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.contactEmail)}>
             {site.contactEmail}
           </a>
           . Security reports:{" "}
-          <a className="underline decoration-[rgba(236,241,236,0.25)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.securityEmail)}>
+          <a className="underline decoration-[rgba(173,186,199,0.25)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.securityEmail)}>
             {site.securityEmail}
           </a>
           .
