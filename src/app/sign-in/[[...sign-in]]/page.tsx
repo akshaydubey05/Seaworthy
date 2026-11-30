@@ -4,14 +4,9 @@ import { Suspense } from "react";
 import { SignIn } from "@clerk/nextjs";
 import { SeaworthyMark } from "@/components/brand";
 
-const configured = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
-
-async function SignInPanel() {
+async function SignInContent() {
   await connection();
-  return <SignIn />;
-}
-
-export default function SignInPage() {
+  const configured = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
   return (
     <div className="relative grid min-h-screen place-items-center overflow-hidden px-5 py-12">
       <div className="bg-glow top-[-180px] left-[58%] h-[420px] w-[420px] bg-[rgba(149,176,149,0.12)]" aria-hidden="true" />
@@ -24,9 +19,7 @@ export default function SignInPage() {
         </Link>
 
         {configured ? (
-          <Suspense fallback={<div className="card h-[420px] animate-pulse" aria-hidden="true" />}>
-            <SignInPanel />
-          </Suspense>
+          <SignIn />
         ) : (
           <div className="card p-7">
             <h1 className="mb-2 text-xl font-medium tracking-[-0.02em]">Sign-in is not configured</h1>
@@ -48,5 +41,13 @@ export default function SignInPage() {
         </p>
       </div>
     </div>
+  );
+}
+
+export default function SignInPage() {
+  return (
+    <Suspense fallback={<div className="grid min-h-screen place-items-center px-5 py-12"><div className="card h-[420px] w-full max-w-[430px] animate-pulse" aria-hidden="true" /></div>}>
+      <SignInContent />
+    </Suspense>
   );
 }
