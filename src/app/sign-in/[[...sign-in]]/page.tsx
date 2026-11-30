@@ -1,9 +1,15 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { SignIn } from "@clerk/nextjs";
 import { SeaworthyMark } from "@/components/brand";
 
 const configured = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+
+async function SignInPanel() {
+  await connection();
+  return <SignIn />;
+}
 
 export default function SignInPage() {
   return (
@@ -19,7 +25,7 @@ export default function SignInPage() {
 
         {configured ? (
           <Suspense fallback={<div className="card h-[420px] animate-pulse" aria-hidden="true" />}>
-            <SignIn />
+            <SignInPanel />
           </Suspense>
         ) : (
           <div className="card p-7">
