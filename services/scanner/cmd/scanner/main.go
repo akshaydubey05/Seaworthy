@@ -14,7 +14,7 @@ import (
 	"github.com/akshaydubey05/seaworthy/scanner/internal/scan"
 )
 
-const version = "1.2.0"
+const version = "2.0.0"
 
 func main() {
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))

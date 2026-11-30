@@ -6,6 +6,8 @@ The format is based on Keep a Changelog, and versions follow SemVer tags (`vMAJO
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-11-30
+
 ### Added
 - Ambient UI layer: drifting background glows, hero radar sweep, scroll progress, pointer spotlight on cards, entry choreography for scan results, animated score ring, live scan progress with elapsed time, finding filter tabs, and copy-to-clipboard receipt ID.
 - One-click release automation: `.github/workflows/bump-version.yml` asks for `patch` / `minor` / `major`, runs the full test suite, bumps all version numbers, commits, tags, pushes, and publishes a GitHub Release.
