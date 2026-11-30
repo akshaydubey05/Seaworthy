@@ -11,7 +11,7 @@ export const site = {
   securityEmail: rawSecurity || "security@seaworthy.dev",
   companyName: rawCompany || "Seaworthy",
   jurisdiction: rawJurisdiction || "",
-  legalUpdated: "2026-11-23",
+  legalUpdated: "2026-11-30",
 } as const;
 
 export function mailto(email: string, subject?: string) {

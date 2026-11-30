@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
+import { getViewer } from "@/lib/auth";
+import { getPlanState, planAllowsDeepScan } from "@/lib/entitlements";
 import { runDeepScan } from "@/lib/deep";
 import { runFastScan } from "@/lib/scan";
 import { saveScan } from "@/lib/store";
 import { rateLimit, rateLimitKey } from "@/lib/rate-limit";
-import { captureError, logEvent } from "@/lib/observability";
+import { hashIdentifier, captureError, logEvent } from "@/lib/observability";
 
 const MAX_BODY_BYTES = 4096;
 const LIMIT = 6;
@@ -11,8 +13,13 @@ const DEEP_LIMIT = 2;
 const WINDOW_MS = 10 * 60 * 1000;
 
 export async function POST(request: Request) {
+  const viewer = await getViewer();
+  const scanKey = viewer
+    ? `sw:rl:scan:user:${hashIdentifier(viewer.userId)}`
+    : rateLimitKey("scan", request);
+
   const limit = await rateLimit({
-    key: rateLimitKey("scan", request),
+    key: scanKey,
     limit: LIMIT,
     windowMs: WINDOW_MS,
   });
@@ -54,20 +61,33 @@ export async function POST(request: Request) {
     }
 
     const requestedMode = body.mode === "deep" ? "deep" : "fast";
+    let deepLimitValue = DEEP_LIMIT;
     if (requestedMode === "deep") {
+      const planState = viewer ? await getPlanState(viewer.userId) : null;
+      const paid = planState ? planAllowsDeepScan(planState.plan) : false;
       const deepEnabled = process.env.DEEP_SCAN_ENABLED === "true";
       const deepKey = process.env.DEEP_SCAN_KEY;
       const providedKey = request.headers.get("x-seaworthy-deep-key");
-      if (!deepEnabled || !deepKey || providedKey !== deepKey) {
+      const keyAllowed = deepEnabled && Boolean(deepKey) && providedKey === deepKey;
+
+      if (!paid && !keyAllowed) {
         return NextResponse.json(
-          { error: "Deep scan is available on the paid tier. Enable it with a valid deep-scan key." },
+          {
+            error: viewer
+              ? "Deep scan is part of Seaworthy Pro. Upgrade in your dashboard to unlock it."
+              : "Deep scan is part of Seaworthy Pro. Sign in and upgrade, or use a valid deep-scan key.",
+          },
           { status: 402 },
         );
       }
 
+      if (paid) deepLimitValue = 6;
+
       const deepLimit = await rateLimit({
-        key: rateLimitKey("scan-deep", request),
-        limit: DEEP_LIMIT,
+        key: viewer
+          ? `sw:rl:scan-deep:user:${hashIdentifier(viewer.userId)}`
+          : rateLimitKey("scan-deep", request),
+        limit: deepLimitValue,
         windowMs: WINDOW_MS,
       });
       if (!deepLimit.ok) {
@@ -79,7 +99,7 @@ export async function POST(request: Request) {
     }
 
     const result = requestedMode === "deep" ? await runDeepScan(body.url) : await runFastScan(body.url);
-    await saveScan(result).catch((error) => {
+    await saveScan(result, viewer?.userId ?? null).catch((error) => {
       logEvent("warn", "scan_persist_failed", { error });
     });
 

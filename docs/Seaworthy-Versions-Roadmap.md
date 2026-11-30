@@ -11,8 +11,8 @@
 | **V1** | Fast Scan Foundation | Public, deterministic pre-launch scan with credible evidence/report | **Shipped** |
 | **V1.1** | Launch Hardening | Production-ready release, QA, deploy, persistence, legal/ops basics | **Shipped** |
 | **V1.2** | Scanner Service | Go scan engine, contract validation, automatic fallback, CI parity | **Shipped** |
-| **V2.0** | Productize & Persist | Accounts, DB, scan history, entitlements, observability | **Next** |
-| **V2.1** | Paid Full Report | $19 one-time report, billing, share/PDF/diff, fix workflows | Planned |
+| **V2.0** | Productize & Persist | Accounts, DB, scan history, entitlements, Stripe billing | **Shipped** |
+| **V2.1** | Pro Depth | Scan diffs, fix workflow, owned reports, priority guidance | **Next** |
 | **V2.2** | Deep Audit Engine | Sandboxed agentic/authenticated/repo/runtime audits | Planned |
 | **V2.3** | Monitor | Continuous assurance, alerts, verify-fix, trust freshness | Planned |
 | **V2.4** | Team & Agency | Multi-project/team workflows, agency packaging | Planned |
@@ -94,32 +94,37 @@
 
 ---
 
-## V2.0 — Productize & Persist
+## V2.0 — Productize & Persist (shipped)
 
 **Objective**: Turn scans into a product with identity and history.
 
-- **Accounts**: magic link/OAuth, profile, email verification.
-- **Scan history**: owned scans, report links, receipts, re-scan from history.
-- **Data model**: users, workspaces, projects/domains, scans, findings, evidence artifacts, waitlist, events.
-- **Entitlements**: free/paid capability flags; feature gating.
-- **Observability**: structured logs, job tracing, scan failure taxonomy, admin dashboard.
-- **API foundation**: internal API conventions, idempotency, audit trail.
+Shipped:
+- **Accounts**: Clerk sign-in (Google or email), verification and password reset handled by Clerk, account menu in the header.
+- **Scan history**: scans run while signed in are stored against the user and listed on `/dashboard`, with report links and receipts.
+- **Data model**: `users`, `subscriptions`, `billing_events`, plus `scans.user_id` and `scans.mode`. Additive, idempotent migration in `db/schema.sql`.
+- **Entitlements**: `free` and `pro`; deep scan and history are Pro. Plan comes from the subscription status (`active`, `trialing`, `past_due` = Pro).
+- **Billing**: Stripe Checkout, Customer Portal, signature-verified webhooks, idempotent event handling, and a clear disabled state when keys are missing.
+- **Observability**: structured logs for checkout, webhook handling, and webhook failures.
 
-**Exit criteria**: Signed-in users can manage scans/reports; data model supports paid features.
+Not yet in V2.0 (moved to V2.1):
+- Workspaces/projects, scan diffs, fix verification, admin dashboard, and a public full-report product.
+- Monitor and scheduled rescans remain planned.
+
+**Exit criteria met**: Signed-in users can manage scans/reports and upgrade to Pro; the data model supports paid features.
 
 ---
 
-## V2.1 — Paid Full Report
+## V2.1 — Pro Depth
 
-**Objective**: Monetize the core value.
+**Objective**: Make Pro worth keeping month after month.
 
-- **Pricing**: $19 one-time Full Report (as planned).
-- **Billing**: Stripe checkout, receipts, entitlement checks, refund-safe messaging.
-- **Full Report**: complete findings/evidence, fix prompts, shareable report, PDF export, ownership controls.
-- **Diffs**: compare scans — new/fixed/reopened/regressed findings.
-- **Fix workflow**: copyable fix prompts, checklist, “mark as fixed / verify later” UX (verification still best-effort).
+- **Diffs**: compare two scans of the same site — new, fixed, reopened, regressed findings.
+- **Fix workflow**: copyable fix prompts, checklist, "mark as fixed / verify next scan" (verification stays best-effort).
+- **Owned reports**: full report page for account holders with remediation history and export.
+- **Priority guidance**: rank fixes by exposure and effort, not by header count.
+- **Admin/ops**: internal view of scans, failures, and subscription state.
 
-**Exit criteria**: Users can pay, receive full report, and track remediation across rescans.
+**Exit criteria**: Pro users can see progress across scans and know exactly what to fix next.
 
 ---
 

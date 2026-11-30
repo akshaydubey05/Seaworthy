@@ -10,7 +10,18 @@ The format is based on Keep a Changelog, and versions follow SemVer tags (`vMAJO
 - Ambient UI layer: drifting background glows, hero radar sweep, scroll progress, pointer spotlight on cards, entry choreography for scan results, animated score ring, live scan progress with elapsed time, finding filter tabs, and copy-to-clipboard receipt ID.
 - One-click release automation: `.github/workflows/bump-version.yml` asks for `patch` / `minor` / `major`, runs the full test suite, bumps all version numbers, commits, tags, pushes, and publishes a GitHub Release.
 - `scripts/release.mjs` for the same bump locally, with `--dry-run`.
-- V2.0 planning: accounts, DB-backed history, entitlements/billing, dashboard (provider choice pending).
+- Accounts (Clerk): sign-in/sign-up pages, header account controls, `/dashboard`, and a build-safe fallback when keys are missing.
+- Per-user scan history: `scans.user_id` and `scans.mode`, dashboard list, 30-day counts, and report links.
+- Entitlements: `free` vs `pro`, with deep scan and history gated on the subscription status.
+- Billing (Stripe): Checkout, Customer Portal, signature-verified webhook, subscription sync, idempotent events, and a clear disabled state without keys.
+- Database tables for `users`, `subscriptions`, and `billing_events`; additive, idempotent migration.
+- Billing tests for plan mapping, configuration gates, and Stripe subscription mapping (8 new tests).
+- CSP entries for Clerk and Stripe-safe flows; legal pages now name Clerk and Stripe.
+- Docs: V2 deploy checklist (Clerk + Stripe), beginner setup steps, roadmap V2.0 shipped, README/API/env updates.
+
+### Changed
+- Dependency refresh: Vitest 5, `@vitest/coverage-v8` 5, and `@types/node` 22. `npm audit` now reports 0 vulnerabilities (previously 7, all in the dev/test toolchain).
+- `vitest.config.ts` renamed to `vitest.config.mts` to match the ESM config loader.
 
 ## [1.2.0] - 2026-11-24
 

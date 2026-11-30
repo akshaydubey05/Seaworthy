@@ -197,4 +197,74 @@ go test ./...
 
 Production: deploy the Dockerfile to Fly.io/Render/Railway/Cloud Run, set the same
 `SCANNER_TOKEN` on both sides, and set `SCANNER_URL` in Vercel. Full steps:
-`DEPLOYMENT.md` section 8 and `services/scanner/README.md`.
+`DEPLOYMENT.md` section 10 and `services/scanner/README.md`.
+
+## 8. Accounts and billing (plain language)
+
+V2 adds two paid services. Both have free tiers, so you can start without a card.
+
+### Clerk = accounts (who is signed in)
+
+Clerk is a hosted login service. It stores passwords, sends verification emails,
+and handles Google sign-in, so this codebase never touches raw passwords.
+
+1. Locally, run:
+
+   ```bash
+   npx -y clerk@latest init
+   ```
+
+   This creates a claimable development app and writes the keys to `.env.local`.
+2. Restart `npm run dev`, open `/sign-in`, and create your own account.
+3. In the Clerk dashboard, click **Claim** on the application, then rename it to
+   Seaworthy.
+4. For production, create a production instance in Clerk and copy
+   `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` into Vercel.
+
+Without Clerk keys the site still runs; `/dashboard` explains what is missing.
+
+### Stripe = payments (who is paying)
+
+Stripe hosts the checkout page, stores card details, and handles invoices and
+cancellations. Card data never touches Seaworthy.
+
+1. Create a Stripe account and stay in **Test mode**.
+2. Create a product "Seaworthy Pro" with a recurring **$29/month** price.
+3. Put the secret key and price id in `.env.local`:
+
+   ```bash
+   STRIPE_SECRET_KEY=sk_test_...
+   STRIPE_PRICE_ID=price_...
+   ```
+
+4. Forward webhooks locally:
+
+   ```bash
+   stripe listen --forward-to localhost:3000/api/billing/webhook
+   ```
+
+   Copy the printed `whsec_...` into `STRIPE_WEBHOOK_SECRET` and restart dev.
+5. Sign in, open `/dashboard`, click **Upgrade to Pro**, and pay with
+   `4242 4242 4242 4242`. The dashboard flips to Pro when the webhook arrives.
+6. When ready, create the same price in live mode and swap the three Stripe
+   values in Vercel.
+
+Billing needs `DATABASE_URL`, because subscriptions are stored in Postgres. If
+either Stripe key is missing, upgrades are disabled with a clear message instead
+of failing silently.
+
+### What each plan gets
+
+| Plan | What works |
+|---|---|
+| Free (signed out or in) | fast scan, report page, PDF |
+| Pro ($29/mo) | everything free, plus deep scan and scan history on the dashboard |
+| Monitor ($49/mo) | not built yet; the waitlist is honest about it |
+
+## 9. Privacy and payments update (V2)
+
+Because V2 now processes accounts and payments, the Privacy Policy must name
+Clerk and Stripe as processors, and the Terms should describe the $29/month
+subscription, renewal, and cancellation. Both pages already mention them; read
+them and make sure they match what you actually do. Section 6 above still
+applies: this is a draft, not legal advice.

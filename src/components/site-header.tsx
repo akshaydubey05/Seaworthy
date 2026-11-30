@@ -1,13 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import { AuthControls } from "@/components/auth-controls";
 import { SeaworthyMark } from "@/components/brand";
 
 const links = [
-  { href: "#how", label: "How it works" },
-  { href: "#checks", label: "Checks" },
-  { href: "#report", label: "Report" },
-  { href: "#pricing", label: "Pricing" },
+  { href: "/#how", label: "How it works" },
+  { href: "/#checks", label: "Checks" },
+  { href: "/#report", label: "Report" },
+  { href: "/#pricing", label: "Pricing" },
 ];
 
 export function SiteHeader() {
@@ -16,12 +18,12 @@ export function SiteHeader() {
   return (
     <header className="site-header sticky top-0 z-50 border-b border-[rgba(236,241,236,0.08)] bg-[#0f1411]/55 backdrop-blur-2xl backdrop-saturate-150 supports-[backdrop-filter]:bg-[#0f1411]/45">
       <div className="container flex h-[72px] items-center justify-between gap-4">
-        <a href="#top" className="flex items-center gap-3" onClick={() => setOpen(false)} aria-label="Seaworthy home">
+        <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)} aria-label="Seaworthy home">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-[linear-gradient(180deg,#b7cab7,var(--accent))] text-[#141814] shadow-[0_8px_24px_rgba(149,176,149,0.22),inset_0_1px_0_rgba(255,255,255,0.45)]">
             <SeaworthyMark className="h-[18px] w-[18px]" />
           </span>
           <span className="text-[15px] font-medium tracking-[-0.01em]">Seaworthy</span>
-        </a>
+        </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-7 text-sm text-[var(--muted)] md:flex">
           {links.map((l) => (
@@ -32,7 +34,10 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href="#scan" className="btn btn-primary !min-h-11 !px-4 !text-[13px]">Run fast scan</a>
+          <span className="hidden sm:inline-flex">
+            <Link href="/#scan" className="btn btn-primary !min-h-11 !px-4 !text-[13px]">Run fast scan</Link>
+          </span>
+          <AuthControls />
           <button
             type="button"
             className="md:hidden btn btn-ghost !min-h-11 !w-11 !px-0"

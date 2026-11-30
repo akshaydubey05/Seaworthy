@@ -50,9 +50,13 @@ export default function TermsPage() {
 
       <LegalSection title="4. Accounts, paid features, and billing">
         <p>
-          Some features may require an account or payment. If you purchase a paid feature, the price, scope, and renewal
-          terms shown at checkout apply. Unless required by law or stated otherwise, payments are non-refundable once a
-          report or audit has been delivered.
+          Some features require an account. Accounts are provided through Clerk, and paid subscriptions are processed by
+          Stripe. If you purchase a paid plan, the price, scope, and renewal terms shown at checkout apply.
+        </p>
+        <p>
+          Pro is a recurring subscription (currently $29/month) that renews automatically until canceled. You can cancel
+          at any time from the billing portal; access continues until the end of the paid period. Unless required by law
+          or stated otherwise, payments are non-refundable once a report or audit has been delivered.
         </p>
         <p>
           You are responsible for keeping account credentials secure and for activity under your account.

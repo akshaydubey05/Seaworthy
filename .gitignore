@@ -65,3 +65,4 @@ skills-lock.json
 
 # keep the example env file
 !.env.example
+.clerk/

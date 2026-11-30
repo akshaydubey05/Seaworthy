@@ -246,25 +246,25 @@ export default function Home() {
                   desc: "For a quick pre-launch check.",
                   items: ["Public URL scan", "34 checks + JS bundle scan", "Exposure + hardening scores", "Shareable report + PDF", "No login required"],
                   cta: "Run fast scan",
-                  href: "#scan",
+                  href: "/#scan",
                   primary: false,
                 },
                 {
-                  name: "Deep Scan",
+                  name: "Pro",
                   price: "$29",
                   desc: "For founders about to charge money.",
-                  items: ["Everything in Fast Scan", "8 JS bundles + deeper secret patterns", "TLS expiry, SPF/DMARC, security.txt", "CORS/cross-origin/CSP quality checks", "Priority fix guidance (V2)"],
-                  cta: "Join waitlist",
-                  href: "#waitlist",
+                  items: ["Everything in Fast Scan", "Deep scan: 42 checks, 8 JS bundles", "TLS expiry, SPF/DMARC, security.txt", "CORS/cross-origin/CSP quality checks", "Account history and saved reports"],
+                  cta: "Start Pro",
+                  href: "/dashboard",
                   primary: true,
                 },
                 {
                   name: "Monitor",
                   price: "$49/mo",
                   desc: "For apps that keep changing.",
-                  items: ["Scheduled deep rescans", "New and reopened alerts", "Fix verification", "History & diff (V2)"],
+                  items: ["Scheduled deep rescans", "New and reopened alerts", "Fix verification", "History & diff (planned)"],
                   cta: "Join waitlist",
-                  href: "#waitlist",
+                  href: "/#waitlist",
                   primary: false,
                 },
               ].map((plan, i) => (
@@ -285,9 +285,9 @@ export default function Home() {
               ))}
             </div>
             <p className="mt-6 max-w-[44rem] text-xs leading-6 text-[var(--muted)]">
-              Deep Scan and Monitor are planned paid tiers. Fast Scan is free today, including report and PDF. Deep Scan
-              will be worth paying for only when it includes authenticated/runtime checks you cannot get from a public page;
-              until then it is gated and not sold as a guarantee.
+              Fast Scan stays free, including the report and PDF. Pro adds the deeper 42-check scan and account
+              history. Deep Scan is still a public-page scan: it is stronger than Fast Scan, but it is not a
+              penetration test and not a guarantee. Monitor is planned, not sold.
             </p>
           </div>
         </section>

@@ -3,8 +3,10 @@ import path from "path";
 import type { ScanResult } from "./scan";
 import {
   checkDatabaseHealth,
+  countScansForUser,
   getScanRecord,
   isDatabaseConfigured,
+  listScansForUser,
   saveScanRecord,
   saveWaitlistRecord,
 } from "./db";
@@ -49,13 +51,55 @@ async function writeJson(file: string, data: unknown) {
   await writeFile(file, JSON.stringify(data, null, 2), "utf8");
 }
 
-export async function saveScan(result: ScanResult) {
+export async function saveScan(result: ScanResult, userId: string | null = null) {
   warnIfFileStorage();
-  if (storageMode() === "postgres") return saveScanRecord(result);
+  if (storageMode() === "postgres") return saveScanRecord(result, userId);
 
-  const scans = await readJson<ScanResult[]>(SCANS_FILE, []);
-  scans.unshift({ ...result, savedAt: new Date().toISOString() } as ScanResult & { savedAt: string });
+  const scans = await readJson<(ScanResult & { savedAt: string; userId?: string | null })[]>(SCANS_FILE, []);
+  scans.unshift({
+    ...result,
+    savedAt: new Date().toISOString(),
+    userId: userId ?? null,
+  });
   await writeJson(SCANS_FILE, scans.slice(0, 200));
+}
+
+export type ScanHistoryItem = {
+  receiptId: string;
+  url: string;
+  score: number;
+  mode: string;
+  findings: number;
+  createdAt: string;
+};
+
+export async function listUserScans(userId: string, limit = 25): Promise<ScanHistoryItem[]> {
+  if (storageMode() === "postgres") return listScansForUser(userId, limit);
+
+  const scans = await readJson<Array<ScanResult & { savedAt?: string; userId?: string | null }>>(SCANS_FILE, []);
+  return scans
+    .filter((scan) => scan.userId === userId)
+    .slice(0, limit)
+    .map((scan) => ({
+      receiptId: scan.receiptId,
+      url: scan.url,
+      score: scan.score,
+      mode: scan.mode,
+      findings: scan.findings.length,
+      createdAt: scan.savedAt || new Date().toISOString(),
+    }));
+}
+
+export async function countUserScans(userId: string, sinceDays = 30): Promise<number> {
+  if (storageMode() === "postgres") return countScansForUser(userId, sinceDays);
+
+  const scans = await readJson<Array<ScanResult & { savedAt?: string; userId?: string | null }>>(SCANS_FILE, []);
+  const since = Date.now() - sinceDays * 24 * 60 * 60 * 1000;
+  return scans.filter((scan) => {
+    if (scan.userId !== userId) return false;
+    const when = scan.savedAt ? Date.parse(scan.savedAt) : 0;
+    return Number.isFinite(when) && when >= since;
+  }).length;
 }
 
 export async function getScan(id: string): Promise<(ScanResult & { savedAt?: string }) | null> {
