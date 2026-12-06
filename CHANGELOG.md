@@ -6,6 +6,8 @@ The format is based on Keep a Changelog, and versions follow SemVer tags (`vMAJO
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-06
+
 ### Changed
 - Billing moved from Stripe to **Dodo Payments** (merchant of record). Checkout, customer portal, and webhook subscription sync now use Dodo's API and Standard Webhooks signatures.
 - Environment variables renamed: `DODO_PAYMENTS_API_KEY`, `DODO_PAYMENTS_PRODUCT_ID`, `DODO_PAYMENTS_ENVIRONMENT`, `DODO_PAYMENTS_WEBHOOK_KEY`.
