@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0d10",
+  themeColor: "#08090a",
 };
 
 const clerkEnabled = Boolean(
@@ -58,32 +58,32 @@ const clerkEnabled = Boolean(
 const clerkAppearance = {
   variables: {
     colorPrimary: "#c8f36a",
-    colorBackground: "#12161b",
-    colorText: "#eef2f6",
-    colorTextSecondary: "#8b98a5",
-    colorInputBackground: "#0b0d10",
-    colorInputText: "#eef2f6",
-    colorDanger: "#ff7b72",
+    colorBackground: "#0d0f12",
+    colorText: "#e8ebee",
+    colorTextSecondary: "#8b939c",
+    colorInputBackground: "#090b0d",
+    colorInputText: "#e8ebee",
+    colorDanger: "#ff8278",
     colorSuccess: "#c8f36a",
-    borderRadius: "14px",
+    borderRadius: "8px",
     fontFamily: "var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif",
   },
   elements: {
     rootBox: "w-full",
-    card: "shadow-none border border-[rgba(173,186,199,0.14)] bg-[#12161b]/90 backdrop-blur-xl",
-    headerTitle: "tracking-[-0.03em] text-[#eef2f6]",
-    headerSubtitle: "text-[#8b98a5]",
-    socialButtonsBlockButton: "border-[rgba(173,186,199,0.16)] bg-white/[0.02] hover:bg-white/[0.05] text-[#eef2f6]",
-    formFieldLabel: "text-[#8b98a5]",
-    formFieldInput: "bg-[#0b0d10] border-[rgba(173,186,199,0.16)] text-[#eef2f6]",
-    formButtonPrimary: "bg-[#c8f36a] text-[#0b0d10] hover:bg-[#daf77f] font-semibold normal-case tracking-normal",
-    footerActionLink: "text-[#c8f36a] hover:text-[#daf77f]",
-    identityPreviewText: "text-[#eef2f6]",
+    card: "shadow-none border border-[#1b1f24] bg-[#0d0f12]",
+    headerTitle: "tracking-[-0.03em] text-[#e8ebee]",
+    headerSubtitle: "text-[#8b939c]",
+    socialButtonsBlockButton: "border-[#2b3037] bg-transparent hover:bg-[#111418] text-[#e8ebee]",
+    formFieldLabel: "text-[#8b939c]",
+    formFieldInput: "bg-[#090b0d] border-[#2b3037] text-[#e8ebee]",
+    formButtonPrimary: "bg-[#c8f36a] text-[#08090a] hover:bg-[#d9fa8c] font-semibold normal-case tracking-normal",
+    footerActionLink: "text-[#c8f36a] hover:text-[#d9fa8c]",
+    identityPreviewText: "text-[#e8ebee]",
     identityPreviewEditButton: "text-[#c8f36a]",
-    formFieldInputShowPasswordButton: "text-[#8b98a5] hover:text-[#eef2f6]",
-    dividerLine: "bg-[rgba(173,186,199,0.14)]",
-    dividerText: "text-[#8b98a5]",
-    alertText: "text-[#eef2f6]",
+    formFieldInputShowPasswordButton: "text-[#8b939c] hover:text-[#e8ebee]",
+    dividerLine: "bg-[#1b1f24]",
+    dividerText: "text-[#8b939c]",
+    alertText: "text-[#e8ebee]",
   },
 } as const;
 
@@ -96,7 +96,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   );
 
   return (
-    <html lang="en" className={`${bricolage.variable} ${dmMono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${bricolage.variable} ${dmMono.variable}`}>
       <body>
         {clerkEnabled ? (
           <ClerkProvider appearance={clerkAppearance}>{content}</ClerkProvider>

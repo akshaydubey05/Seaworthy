@@ -6,6 +6,9 @@ The format is based on Keep a Changelog, and versions follow SemVer tags (`vMAJO
 
 ## [Unreleased]
 
+### Changed
+- Redesigned the public site, auth screens, dashboard, and reports as a restrained security console: flat graphite surfaces, hairline structure, one signal-lime accent, denser scan output, and a clearer evidence hierarchy. Removed the glow, gradient, spotlight, and radar effects.
+
 ## [2.1.0] - 2026-12-06
 
 ### Changed

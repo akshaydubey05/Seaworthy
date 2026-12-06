@@ -12,10 +12,10 @@ export function CheckoutBanner() {
   const success = state === "success";
   return (
     <div
-      className={`mb-6 flex items-start gap-3 rounded-xl border px-4 py-3 text-sm ${
+      className={`mb-5 flex items-start gap-3 rounded-[6px] border px-4 py-3 text-[12.5px] leading-6 ${
         success
-          ? "border-[rgba(200,243,106,0.3)] bg-[rgba(200,243,106,0.1)] text-[var(--text)]"
-          : "border-[rgba(173,186,199,0.2)] bg-white/[0.03] text-[var(--muted)]"
+          ? "border-[rgba(200,243,106,0.3)] bg-[var(--accent-dim)] text-[var(--text)]"
+          : "border-[var(--line-strong)] bg-[var(--bg-soft)] text-[var(--muted)]"
       }`}
       role="status"
     >

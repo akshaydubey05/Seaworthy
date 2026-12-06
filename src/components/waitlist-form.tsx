@@ -29,7 +29,7 @@ export function WaitlistForm() {
   if (status === "ok") {
     return (
       <div
-        className="rounded-xl border border-[rgba(200,243,106,0.25)] bg-[rgba(200,243,106,0.08)] px-4 py-3 text-sm text-[var(--accent)]"
+        className="rounded-[6px] border border-[rgba(200,243,106,0.25)] bg-[var(--accent-dim)] px-4 py-3 text-[13px] text-[var(--accent)]"
         role="status"
       >
         You’re on the list. We’ll email you when Full Report and Monitor launch.

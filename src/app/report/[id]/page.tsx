@@ -64,46 +64,46 @@ async function ReportBody({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <main className="container py-10 sm:py-14">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
-        <Link href="/" className="btn btn-ghost !min-h-10 !px-3 !text-[13px]"><ArrowLeft size={15} /> Back to Seaworthy</Link>
-        <a className="btn btn-primary !min-h-10 !px-4 !text-[13px]" href={`/api/report/${scan.receiptId}/pdf`}><Download size={15} /> Download PDF</a>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-5">
+        <Link href="/" className="btn btn-ghost !min-h-9 !px-3 !text-[12.5px]"><ArrowLeft size={14} /> Back to Seaworthy</Link>
+        <a className="btn btn-primary !min-h-9 !px-3.5 !text-[12.5px]" href={`/api/report/${scan.receiptId}/pdf`}><Download size={14} /> Download PDF</a>
       </div>
 
-      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="eyebrow mb-3">Audit receipt · {scan.mode === "deep" ? "Deep scan" : "Fast scan"}</p>
-          <h1 className="text-4xl font-medium tracking-[-0.04em] sm:text-5xl">{scan.receiptId}</h1>
-          <p className="mt-2 break-all text-[var(--muted)]">{scan.finalUrl || scan.url}</p>
+          <h1 className="font-mono text-[clamp(2rem,5vw,3.2rem)] font-medium tracking-[-0.04em]">{scan.receiptId}</h1>
+          <p className="mt-2 break-all text-[13px] text-[var(--muted)]">{scan.finalUrl || scan.url}</p>
         </div>
       </div>
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-6 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius)] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-4">
         {[
           ["Exposure score", `${scan.score}/100`],
           ["Hardening", hardeningScore === null ? "—" : `${hardeningScore}/100`],
           ["Coverage", `${scan.coverage}%`],
           ["Checks", `${scan.checksRun}/${scan.checksTotal}`],
         ].map(([label, value]) => (
-          <div key={label} className="card p-5">
-            <div className="mb-2 text-xs text-[var(--muted)]">{label}</div>
-            <div className="text-2xl font-medium tracking-[-0.03em]">{value}</div>
+          <div key={label} className="bg-[var(--bg)] p-4">
+            <div className="mb-2 font-mono text-[9.5px] uppercase tracking-[0.08em] text-[var(--muted)]">{label}</div>
+            <div className="font-mono text-[1.3rem] leading-none tracking-[-0.03em]">{value}</div>
           </div>
         ))}
       </div>
 
       <div className="card mb-6 p-6 sm:p-7">
-        <h2 className="mb-2 text-lg font-medium">Summary</h2>
-        <p className="leading-7 text-[var(--muted)]">{scan.summary}</p>
-        <div className="mt-4 flex items-start gap-2 rounded-xl border border-[rgba(173,186,199,0.08)] bg-[rgba(255,255,255,0.02)] p-3 text-xs leading-6 text-[var(--muted)]">
-          <Info size={14} className="mt-1 shrink-0" />
+        <h2 className="mb-2 text-[15px] font-medium">Summary</h2>
+        <p className="text-[13.5px] leading-7 text-[var(--muted)]">{scan.summary}</p>
+        <div className="mt-4 flex items-start gap-2 rounded-[6px] border border-[var(--line)] bg-[var(--bg-soft)] p-3 text-[11.5px] leading-6 text-[var(--muted)]">
+          <Info size={13} className="mt-1 shrink-0" />
           <span>
             A finding is a signal from one public page, not proof of exploitability. <strong className="text-[var(--text)]/85">Exposure</strong> findings
             are the priority. <strong className="text-[var(--text)]/85">Hardening</strong> items are best-practice gaps and count little toward the
             exposure score.
           </span>
         </div>
-        <p className="mt-4 flex items-start gap-2 text-xs leading-6 text-[var(--muted)]">
-          <LockKeyhole size={14} className="mt-0.5 shrink-0" />
+        <p className="mt-4 flex items-start gap-2 text-[11.5px] leading-6 text-[var(--muted)]">
+          <LockKeyhole size={13} className="mt-0.5 shrink-0" />
           <span>Best-effort automated review. Not a penetration test or certification. Findings should be validated before production decisions.</span>
         </p>
       </div>
@@ -152,10 +152,10 @@ async function ReportBody({ params }: { params: Promise<{ id: string }> }) {
         </section>
       )}
 
-      <footer className="mt-12 border-t border-[rgba(173,186,199,0.08)] pt-8 text-xs text-[var(--muted)]">
+      <footer className="mt-12 border-t border-[var(--line)] pt-8 text-xs text-[var(--muted)]">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2 text-[var(--text)]">
-            <span className="grid h-6 w-6 place-items-center rounded-md bg-[var(--accent)] text-[#0b0d10]">
+            <span className="grid h-6 w-6 place-items-center rounded-md bg-[var(--accent)] text-[#08090a]">
               <SeaworthyMark className="h-3.5 w-3.5" />
             </span>
             <span className="font-medium">Seaworthy</span>

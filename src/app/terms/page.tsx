@@ -140,11 +140,11 @@ export default function TermsPage() {
       <LegalSection title="14. Contact">
         <p>
           Questions about these terms:{" "}
-          <a className="underline decoration-[rgba(173,186,199,0.25)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.contactEmail)}>
+          <a className="underline decoration-[var(--line-strong)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.contactEmail)}>
             {site.contactEmail}
           </a>
           . Security reports:{" "}
-          <a className="underline decoration-[rgba(173,186,199,0.25)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.securityEmail)}>
+          <a className="underline decoration-[var(--line-strong)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.securityEmail)}>
             {site.securityEmail}
           </a>
           .

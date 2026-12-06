@@ -17,7 +17,7 @@ export default function SecurityPage() {
       <LegalSection title="Report a vulnerability">
         <p>
           Email{" "}
-          <a className="underline decoration-[rgba(173,186,199,0.25)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.securityEmail, "Seaworthy vulnerability report")}>
+          <a className="underline decoration-[var(--line-strong)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.securityEmail, "Seaworthy vulnerability report")}>
             {site.securityEmail}
           </a>{" "}
           with a description, reproduction steps, impact, and any supporting evidence. Please do not open a public issue
@@ -69,7 +69,7 @@ export default function SecurityPage() {
           Seaworthy scans are best-effort automated reviews and are not a penetration test or certification. We apply
           security headers, rate limiting, SSRF protections, secret redaction, and least-privilege infrastructure to our
           own service. Our public health endpoint is available at{" "}
-          <a className="underline decoration-[rgba(173,186,199,0.25)] underline-offset-2 hover:text-[var(--text)]" href="/api/health">
+          <a className="underline decoration-[var(--line-strong)] underline-offset-2 hover:text-[var(--text)]" href="/api/health">
             /api/health
           </a>
           .

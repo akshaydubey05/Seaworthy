@@ -15,7 +15,7 @@ export function LegalPage({
   return (
     <main className="container py-16 sm:py-20">
       <div className="mx-auto max-w-3xl">
-        <Link href="/" className="btn btn-ghost !min-h-10 !px-3 !text-[13px] mb-8">← Back to Seaworthy</Link>
+        <Link href="/" className="btn btn-ghost !min-h-9 !px-3 !text-[12.5px] mb-8">← Back to Seaworthy</Link>
         <p className="eyebrow mb-4">{eyebrow}</p>
         <h1 className="h2 mb-4 text-[clamp(2rem,5vw,3.5rem)]">{title}</h1>
         <p className="mb-2 text-sm text-[var(--muted)]">Last updated: {site.legalUpdated}</p>
@@ -23,7 +23,7 @@ export function LegalPage({
         <div className="card space-y-6 p-6 text-[15px] leading-7 text-[var(--muted)] sm:p-8">{children}</div>
         <p className="mt-6 text-xs leading-6 text-[var(--muted)]">
           Questions about this page? Email{" "}
-          <a className="underline decoration-[rgba(173,186,199,0.25)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.contactEmail)}>
+          <a className="underline decoration-[var(--line-strong)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.contactEmail)}>
             {site.contactEmail}
           </a>
           .

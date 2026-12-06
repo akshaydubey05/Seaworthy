@@ -14,17 +14,17 @@ const configured = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
 export function AuthControls({ compact = false }: { compact?: boolean }) {
   if (!configured) {
     return (
-      <Link href="/sign-in" className={`btn btn-ghost ${compact ? "!min-h-9 !px-3 !text-xs" : "!min-h-11 !px-4 !text-[13px]"}`}>
+      <Link href="/sign-in" className={`btn btn-ghost ${compact ? "!min-h-8 !px-2.5 !text-[11.5px]" : "!min-h-9 !px-3.5 !text-[12.5px]"}`}>
         Sign in
       </Link>
     );
   }
 
   return (
-    <Suspense fallback={<span className="inline-block h-9 w-16 animate-pulse rounded-full bg-white/5" aria-hidden="true" />}>
+    <Suspense fallback={<span className="inline-block h-9 w-16 animate-pulse rounded-full bg-[var(--bg-card-strong)]" aria-hidden="true" />}>
       <Show when="signed-out">
         <SignInButton mode="modal">
-          <button type="button" className={`btn btn-ghost ${compact ? "!min-h-9 !px-3 !text-xs" : "!min-h-11 !px-4 !text-[13px]"}`}>
+          <button type="button" className={`btn btn-ghost ${compact ? "!min-h-8 !px-2.5 !text-[11.5px]" : "!min-h-9 !px-3.5 !text-[12.5px]"}`}>
             Sign in
           </button>
         </SignInButton>
@@ -32,7 +32,7 @@ export function AuthControls({ compact = false }: { compact?: boolean }) {
       <Show when="signed-in">
         <Link
           href="/dashboard"
-          className={`btn btn-ghost ${compact ? "!min-h-9 !px-3 !text-xs" : "!min-h-11 !px-4 !text-[13px]"}`}
+          className={`btn btn-ghost ${compact ? "!min-h-8 !px-2.5 !text-[11.5px]" : "!min-h-9 !px-3.5 !text-[12.5px]"}`}
         >
           Dashboard
         </Link>

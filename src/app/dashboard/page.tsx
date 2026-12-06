@@ -20,13 +20,13 @@ function formatDate(value: string | null) {
 function PlanBadge({ plan }: { plan: "free" | "pro" }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] ${
+      className={`inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-1 font-mono text-[9px] uppercase tracking-[0.08em] ${
         plan === "pro"
-          ? "border-[rgba(200,243,106,0.35)] bg-[rgba(200,243,106,0.12)] text-[var(--accent)]"
-          : "border-[var(--line-strong)] bg-white/[0.04] text-[var(--muted)]"
+          ? "border-[rgba(200,243,106,0.3)] bg-[var(--accent-dim)] text-[var(--accent)]"
+          : "border-[var(--line-strong)] bg-transparent text-[var(--muted)]"
       }`}
     >
-      <ShieldCheck size={11} /> {plan === "pro" ? "Pro" : "Free"}
+      <ShieldCheck size={10} /> {plan === "pro" ? "Pro" : "Free"}
     </span>
   );
 }
@@ -41,7 +41,7 @@ function SetupCard() {
         <code className="font-mono text-[13px] text-[var(--text)]">npx clerk@latest init</code> in the project
         root. In production, set the same keys in your host.
       </p>
-      <pre className="overflow-x-auto rounded-xl border border-[var(--line)] bg-black/30 p-4 font-mono text-[12px] leading-6 text-[var(--muted)]">
+      <pre className="overflow-x-auto rounded-[6px] border border-[var(--line)] bg-[#090b0d] p-4 font-mono text-[12px] leading-6 text-[var(--muted)]">
 {`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_...
 CLERK_SECRET_KEY=sk_...`}
       </pre>
@@ -71,10 +71,10 @@ async function DashboardContent() {
 
   return (
     <>
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--line)] pb-6">
         <div>
           <p className="eyebrow mb-3">Dashboard</p>
-          <h1 className="text-[clamp(1.9rem,4vw,2.6rem)] font-medium tracking-[-0.04em]">
+          <h1 className="text-[clamp(1.8rem,3.6vw,2.4rem)] font-medium tracking-[-0.04em]">
             Welcome back{viewer.email ? `, ${viewer.email.split("@")[0]}` : ""}
           </h1>
         </div>
@@ -86,8 +86,8 @@ async function DashboardContent() {
       </Suspense>
 
       {!dbConfigured && (
-        <div className="mb-6 flex items-start gap-3 rounded-xl border border-[rgba(242,204,96,0.25)] bg-[rgba(242,204,96,0.08)] px-4 py-3 text-sm text-[var(--warn)]">
-          <Database size={17} className="mt-0.5 shrink-0" />
+        <div className="mb-5 flex items-start gap-3 rounded-[6px] border border-[rgba(232,185,95,0.25)] bg-[rgba(232,185,95,0.06)] px-4 py-3 text-[12.5px] leading-6 text-[#e8cf8a]">
+          <Database size={16} className="mt-0.5 shrink-0" />
           <span>
             <code className="font-mono">DATABASE_URL</code> is not set. Scan history is stored in a local file
             and billing cannot be verified. This is fine for development only.
@@ -96,13 +96,13 @@ async function DashboardContent() {
       )}
 
       <div className="grid gap-4 lg:grid-cols-12">
-        <section className="card p-6 lg:col-span-4" data-spotlight>
+        <section className="card p-6 lg:col-span-4">
           <p className="eyebrow mb-3">Your plan</p>
           <div className="mb-1 flex items-baseline gap-2">
-            <span className="text-3xl font-medium tracking-[-0.04em]">
+            <span className="font-mono text-[2rem] leading-none tracking-[-0.04em]">
               {planState.plan === "pro" ? "$29" : "$0"}
             </span>
-            <span className="text-sm text-[var(--muted)]">/month</span>
+            <span className="text-[12px] text-[var(--muted)]">/month</span>
           </div>
           <p className="mb-4 text-[13px] leading-6 text-[var(--muted)]">
             {planState.plan === "pro"
@@ -134,8 +134,8 @@ async function DashboardContent() {
           )}
         </section>
 
-        <section className="card p-6 lg:col-span-8" data-spotlight>
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <section className="card p-6 lg:col-span-8">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-3">
             <p className="eyebrow">Scan history</p>
             <Link href="/#scan" className="text-[12px] text-[var(--accent)] hover:text-[var(--accent-strong)]">
               Run a new scan <ArrowUpRight size={12} className="inline" />
@@ -143,20 +143,20 @@ async function DashboardContent() {
           </div>
 
           {scans.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[var(--line)] px-5 py-10 text-center">
+            <div className="rounded-[6px] border border-dashed border-[var(--line-strong)] px-5 py-10 text-center">
               <p className="text-sm font-medium">No scans on this account yet</p>
               <p className="mx-auto mt-1 max-w-[28rem] text-[13px] leading-6 text-[var(--muted)]">
                 Scans you run while signed in are saved here automatically, with scores and reports.
               </p>
-              <Link href="/#scan" className="btn btn-primary mt-4 !min-h-10 !text-[13px]">
+              <Link href="/#scan" className="btn btn-primary mt-4 !min-h-9 !text-[12.5px]">
                 Run your first scan
               </Link>
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left text-[13px]">
+              <table className="w-full border-collapse text-left text-[12.5px]">
                 <thead>
-                  <tr className="text-[10px] uppercase tracking-[0.08em] text-[var(--muted)]">
+                  <tr className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-[var(--muted-2)]">
                     <th className="pb-2 pr-3 font-medium">Site</th>
                     <th className="pb-2 pr-3 font-medium">Mode</th>
                     <th className="pb-2 pr-3 font-medium">Score</th>
@@ -168,7 +168,7 @@ async function DashboardContent() {
                 <tbody>
                   {scans.map((scan) => (
                     <tr key={scan.receiptId} className="border-t border-[var(--line)]">
-                      <td className="max-w-[16rem] truncate py-2.5 pr-3 text-[color:var(--text)]/88">{scan.url}</td>
+                      <td className="max-w-[16rem] truncate py-2.5 pr-3 text-[var(--text)]/88">{scan.url}</td>
                       <td className="py-2.5 pr-3 text-[var(--muted)]">{scan.mode === "deep" ? "Deep" : "Fast"}</td>
                       <td className="py-2.5 pr-3">
                         <span className="font-mono text-[12px] text-[var(--accent)]">{scan.score}</span>
@@ -190,15 +190,15 @@ async function DashboardContent() {
             </div>
           )}
 
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="mt-5 grid grid-cols-3 divide-x divide-[var(--line)] border-y border-[var(--line)]">
             {[
               ["Latest score", latestScore === null ? "—" : String(latestScore)],
               ["Best score", bestScore === null ? "—" : String(bestScore)],
               ["Scans (30d)", String(scanCount)],
             ].map(([label, value]) => (
-              <div key={label} className="card-soft p-3 text-center">
-                <div className="text-xl font-medium tracking-[-0.03em]">{value}</div>
-                <div className="mt-1 text-[11px] text-[var(--muted)]">{label}</div>
+              <div key={label} className="px-3 py-3 text-center first:pl-0 last:pr-0">
+                <div className="font-mono text-lg leading-none">{value}</div>
+                <div className="mt-1.5 text-[10.5px] text-[var(--muted)]">{label}</div>
               </div>
             ))}
           </div>
@@ -215,7 +215,7 @@ async function DashboardContent() {
 function DashboardSkeleton() {
   return (
     <div className="grid gap-4" aria-hidden="true">
-      <div className="h-8 w-64 animate-pulse rounded-lg bg-white/5" />
+      <div className="h-8 w-64 animate-pulse rounded-lg bg-[var(--bg-card-strong)]" />
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="card h-64 animate-pulse lg:col-span-4" />
         <div className="card h-64 animate-pulse lg:col-span-8" />
