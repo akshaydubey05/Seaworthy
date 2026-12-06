@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { ensureUser, getViewer } from "@/lib/auth";
-import { getStripe } from "@/lib/billing";
+import { billingConfigured, createDodoPortalSession } from "@/lib/billing";
 import { isDatabaseConfigured } from "@/lib/db";
 import { captureError } from "@/lib/observability";
 
@@ -15,8 +15,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Sign in to manage billing." }, { status: 401 });
   }
 
-  const stripe = getStripe();
-  if (!stripe) {
+  if (!billingConfigured()) {
     return NextResponse.json({ error: "Billing is not configured yet." }, { status: 503 });
   }
 
@@ -26,16 +25,13 @@ export async function POST(request: Request) {
 
   try {
     const user = await ensureUser(viewer);
-    if (!user?.stripeCustomerId) {
+    if (!user?.billingCustomerId) {
       return NextResponse.json({ error: "No billing profile yet. Upgrade first." }, { status: 409 });
     }
 
-    const session = await stripe.billingPortal.sessions.create({
-      customer: user.stripeCustomerId,
-      return_url: `${appUrl(request)}/dashboard`,
-    });
+    const url = await createDodoPortalSession(user.billingCustomerId, `${appUrl(request)}/dashboard`);
 
-    return NextResponse.json({ url: session.url });
+    return NextResponse.json({ url });
   } catch (error) {
     await captureError(error, { route: "/api/billing/portal" });
     return NextResponse.json({ error: "Could not open the billing portal." }, { status: 500 });

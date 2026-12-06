@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server";
 import { ensureUser, getViewer } from "@/lib/auth";
-import { getStripe, rememberCustomer, stripePriceId } from "@/lib/billing";
+import {
+  billingConfigured,
+  createDodoCheckout,
+  createDodoCustomer,
+  dodoProductId,
+  rememberCustomer,
+} from "@/lib/billing";
 import { isDatabaseConfigured } from "@/lib/db";
 import { captureError, logEvent } from "@/lib/observability";
 
@@ -15,11 +21,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Sign in to upgrade." }, { status: 401 });
   }
 
-  const stripe = getStripe();
-  const priceId = stripePriceId();
-  if (!stripe || !priceId) {
+  const productId = dodoProductId();
+  if (!billingConfigured() || !productId) {
     return NextResponse.json(
-      { error: "Billing is not configured yet. Add STRIPE_SECRET_KEY and STRIPE_PRICE_ID." },
+      { error: "Billing is not configured yet. Add DODO_PAYMENTS_API_KEY and DODO_PAYMENTS_PRODUCT_ID." },
       { status: 503 },
     );
   }
@@ -31,37 +36,42 @@ export async function POST(request: Request) {
     );
   }
 
+  if (!viewer.email) {
+    return NextResponse.json(
+      { error: "Add an email address to your account before upgrading." },
+      { status: 409 },
+    );
+  }
+
   try {
     const user = await ensureUser(viewer);
-    let customerId = user?.stripeCustomerId ?? null;
+    if (!user) {
+      return NextResponse.json(
+        { error: "Could not load your account. Try again shortly." },
+        { status: 500 },
+      );
+    }
 
+    let customerId = user.billingCustomerId;
     if (!customerId) {
-      const customer = await stripe.customers.create({
-        email: viewer.email ?? undefined,
-        metadata: { userId: viewer.userId },
+      customerId = await createDodoCustomer({
+        email: viewer.email,
+        name: viewer.email.split("@")[0] || "Seaworthy customer",
+        userId: viewer.userId,
       });
-      customerId = customer.id;
       await rememberCustomer(viewer.userId, customerId);
     }
 
-    const session = await stripe.checkout.sessions.create({
-      mode: "subscription",
-      customer: customerId,
-      line_items: [{ price: priceId, quantity: 1 }],
-      allow_promotion_codes: true,
-      client_reference_id: viewer.userId,
-      subscription_data: { metadata: { userId: viewer.userId } },
-      metadata: { userId: viewer.userId },
-      success_url: `${appUrl(request)}/dashboard?checkout=success`,
-      cancel_url: `${appUrl(request)}/dashboard?checkout=canceled`,
+    const url = await createDodoCheckout({
+      productId,
+      customerId,
+      userId: viewer.userId,
+      successUrl: `${appUrl(request)}/dashboard?checkout=success`,
+      cancelUrl: `${appUrl(request)}/dashboard?checkout=canceled`,
     });
 
-    if (!session.url) {
-      return NextResponse.json({ error: "Stripe did not return a checkout URL." }, { status: 502 });
-    }
-
     logEvent("info", "billing_checkout_created", { userId: viewer.userId });
-    return NextResponse.json({ url: session.url });
+    return NextResponse.json({ url });
   } catch (error) {
     await captureError(error, { route: "/api/billing/checkout" });
     return NextResponse.json({ error: "Could not start checkout. Try again shortly." }, { status: 500 });

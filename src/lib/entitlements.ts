@@ -1,3 +1,4 @@
+import { billingConfigured } from "./billing";
 import { getSubscriptionRecord, isDatabaseConfigured, type SubscriptionRow } from "./db";
 
 export type Plan = "free" | "pro";
@@ -11,16 +12,18 @@ export type PlanState = {
   dbConfigured: boolean;
 };
 
-/** Stripe statuses that should keep Pro access. `past_due` gets a grace period. */
+/**
+ * Dodo statuses that should keep Pro access. `past_due` keeps access for the
+ * grace period Dodo reports via `past_due_ends_at`. `trialing` is kept for
+ * forward compatibility with providers that surface trials as a status.
+ */
 const PRO_STATUSES = new Set(["active", "trialing", "past_due"]);
 
 export function planFromStatus(status: string | null | undefined): Plan {
   return status && PRO_STATUSES.has(status) ? "pro" : "free";
 }
 
-export function billingConfigured() {
-  return Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_PRICE_ID);
-}
+export { billingConfigured };
 
 const FREE_STATE: PlanState = {
   plan: "free",

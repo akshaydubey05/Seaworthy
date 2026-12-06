@@ -1,6 +1,6 @@
 # Deploying Seaworthy (V2)
 
-This is the production checklist for V2. It assumes Vercel + a hosted Postgres (Neon or Supabase) + Clerk for accounts + Stripe for billing + optional Upstash Redis.
+This is the production checklist for V2. It assumes Vercel + a hosted Postgres (Neon or Supabase) + Clerk for accounts + Dodo Payments for billing + optional Upstash Redis.
 
 ## 1. Database
 
@@ -24,26 +24,35 @@ Schema lives in `db/schema.sql`. It creates `scans`, `users`, `subscriptions`, `
 
 Clerk handles verification emails, password resets, OAuth, and session cookies. Seaworthy stores only the Clerk user id, email, and billing state.
 
-## 3. Billing (Stripe)
+## 3. Billing (Dodo Payments)
 
 Billing is optional: without keys the app runs, Pro upgrades stay disabled, and the UI explains why.
 
-1. Create a Stripe account and switch to **Test mode** first.
-2. Create a product "Seaworthy Pro" with a recurring price of **$29/month**. Copy the price id (`price_...`).
-3. Add `STRIPE_SECRET_KEY` (test secret key) and `STRIPE_PRICE_ID` to Vercel.
-4. Add a webhook endpoint: `https://your-domain.com/api/billing/webhook`.
-   Events to send: `checkout.session.completed`, `customer.subscription.created`,
-   `customer.subscription.updated`, `customer.subscription.deleted`.
-5. Copy the webhook signing secret (`whsec_...`) into `STRIPE_WEBHOOK_SECRET`.
-6. In Stripe, enable the **Customer Portal** and allow customers to cancel.
-7. Test with card `4242 4242 4242 4242` in test mode, then switch to live keys.
+Dodo Payments is a **merchant of record**, so it hosts checkout, processes cards, calculates/remits sales tax and VAT, and issues invoices. You do not collect or store card data.
 
-Local webhook testing:
+1. Create a Dodo Payments account at [app.dodopayments.com](https://app.dodopayments.com) and stay in **Test mode** first.
+2. Create a product "Seaworthy Pro" with a recurring price of **$29/month** (billing interval: month). Copy the product id (`pdt_...`).
+3. Copy an API key from **Developer → API Keys** into `DODO_PAYMENTS_API_KEY`.
+4. Set `DODO_PAYMENTS_PRODUCT_ID` to the product id and `DODO_PAYMENTS_ENVIRONMENT=test_mode`.
+5. Add a webhook endpoint: `https://your-domain.com/api/billing/webhook`.
+   Subscribe to the subscription events: `subscription.active`, `subscription.updated`,
+   `subscription.renewed`, `subscription.plan_changed`, `subscription.past_due`,
+   `subscription.on_hold`, `subscription.paused`, `subscription.unpaused`,
+   `subscription.cancelled`, `subscription.failed`, `subscription.expired`.
+6. Copy the webhook signing key (`whsec_...`) into `DODO_PAYMENTS_WEBHOOK_KEY`.
+7. Enable the **Customer Portal** in Dodo so customers can update cards and cancel.
+8. Test with Dodo's test cards, then switch to live mode: use a `dodo_live_` key and set `DODO_PAYMENTS_ENVIRONMENT=live_mode`.
+
+Local webhook testing: Dodo retries failed deliveries, but it cannot reach `localhost`.
+Use a tunnel and point the dashboard webhook at the tunnel URL:
 
 ```bash
-stripe listen --forward-to localhost:3000/api/billing/webhook
-# put the printed whsec_... in .env.local, then restart npm run dev
+npx localtunnel --port 3000
+# set the webhook URL to https://<tunnel>.loca.lt/api/billing/webhook
+# put the signing key in DODO_PAYMENTS_WEBHOOK_KEY, then restart npm run dev
 ```
+
+Billing is refused unless `DATABASE_URL` is set, because subscriptions must persist.
 
 ## 4. Distributed rate limiting (recommended)
 
@@ -69,9 +78,10 @@ Without Upstash, rate limits are per-instance in memory, which is weak on server
 | `DATABASE_POOL_MAX` | optional | defaults to `5` |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | yes for accounts | `pk_live_...` |
 | `CLERK_SECRET_KEY` | yes for accounts | `sk_live_...` |
-| `STRIPE_SECRET_KEY` | yes for billing | `sk_live_...` |
-| `STRIPE_PRICE_ID` | yes for billing | recurring `price_...` for Pro |
-| `STRIPE_WEBHOOK_SECRET` | yes for billing | `whsec_...` from the webhook endpoint |
+| `DODO_PAYMENTS_API_KEY` | yes for billing | `dodo_live_...` in production |
+| `DODO_PAYMENTS_PRODUCT_ID` | yes for billing | recurring `pdt_...` for Pro |
+| `DODO_PAYMENTS_ENVIRONMENT` | yes for billing | `test_mode` or `live_mode` |
+| `DODO_PAYMENTS_WEBHOOK_KEY` | yes for billing | `whsec_...` from the webhook endpoint |
 | `UPSTASH_REDIS_REST_URL` | recommended | distributed rate limits |
 | `UPSTASH_REDIS_REST_TOKEN` | recommended | distributed rate limits |
 | `ERROR_WEBHOOK_URL` | optional | Slack/Discord/generic JSON error alerts |
@@ -85,7 +95,7 @@ Without Upstash, rate limits are per-instance in memory, which is weak on server
 
 1. Add the custom domain in Vercel.
 2. Set `NEXT_PUBLIC_APP_URL` to the final `https://` URL and redeploy.
-3. Add the same domain to Clerk and to the Stripe Checkout/Portal allowed domains.
+3. Add the same domain to Clerk and to Dodo Payments (checkout/portal allowed domains).
 4. HSTS is sent by the app; confirm the site is HTTPS-only.
 
 ## 7. Post-deploy verification
@@ -98,7 +108,7 @@ Without Upstash, rate limits are per-instance in memory, which is weak on server
 - [ ] Complete a test-mode checkout and confirm the dashboard switches to Pro.
 - [ ] Run a deep scan as Pro and confirm `checksTotal = 42`.
 - [ ] Cancel in the billing portal and confirm Pro ends at the period end.
-- [ ] Send a Stripe test webhook twice and confirm the second is ignored (idempotent).
+- [ ] Send a Dodo test webhook twice and confirm the second is ignored (idempotent).
 - [ ] Submit the waitlist form and confirm the row in `waitlist`.
 - [ ] Confirm `x-content-type-options`, `content-security-policy`, and `strict-transport-security` response headers.
 - [ ] Send 7 scans quickly and confirm `429` with `Retry-After`.
@@ -106,10 +116,10 @@ Without Upstash, rate limits are per-instance in memory, which is weak on server
 
 ## 8. Monitoring
 
-- Vercel logs capture structured JSON events (`scan_completed`, `scan_rate_limited`, `billing_checkout_created`, `stripe_webhook_handled`, `error_captured`, …).
+- Vercel logs capture structured JSON events (`scan_completed`, `scan_rate_limited`, `billing_checkout_created`, `dodo_webhook_handled`, `error_captured`, …).
 - `ERROR_WEBHOOK_URL` receives server errors captured by `instrumentation.ts` and API routes.
 - `/api/health` is safe for uptime monitors (no secrets, no-store).
-- Stripe retries failed webhooks automatically; failures are logged with the event id.
+- Dodo retries failed webhooks automatically; failures are logged with the event id.
 - For richer tracing later, add Sentry/OpenTelemetry in `src/instrumentation.ts`.
 
 ## 9. Persistence note

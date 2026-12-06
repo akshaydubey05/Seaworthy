@@ -10,7 +10,7 @@ Seaworthy runs fast, public, deterministic checks against a URL and returns evid
 
 - **Accounts**: Clerk sign-in (Google or email), dashboard, scan history saved per user
 - **Entitlements**: Free = fast scan, reports, PDF. Pro = deep scan + account history
-- **Billing**: Stripe Checkout and Customer Portal, webhook-synced subscriptions, idempotent events
+- **Billing**: Dodo Payments checkout and customer portal, webhook-synced subscriptions, idempotent events
 - **Fast Scan**: public URL scan with 34 deterministic checks, including same-origin JS bundle secret scanning
 - **Deep Scan (Pro)**: 42 checks, 8 JS bundles, TLS expiry, SPF/DMARC, security.txt, CORS/CSP quality
 - **Evidence-backed findings**: severity, type (exposure / signal / hardening), evidence, and plain-English fix
@@ -42,7 +42,7 @@ Seaworthy runs fast, public, deterministic checks against a URL and returns evid
 - PostgreSQL (`pg`)
 - PDFKit
 - Clerk (accounts)
-- Stripe (subscriptions)
+- Dodo Payments (subscriptions, merchant of record)
 - Go 1.24 scan service (`services/scanner`)
 
 The Go service is the preferred scan engine. The TypeScript engine stays in the
@@ -79,8 +79,9 @@ npx -y clerk@latest init
 This provisions a claimable development instance and writes the keys to
 `.env.local`. Sign in locally, then claim the app in the Clerk dashboard.
 
-Billing stays disabled until `STRIPE_SECRET_KEY` and `STRIPE_PRICE_ID` are set,
-so the app runs and builds without a Stripe account.
+Billing stays disabled until `DODO_PAYMENTS_API_KEY` and
+`DODO_PAYMENTS_PRODUCT_ID` are set, so the app runs and builds without a Dodo
+Payments account.
 
 ## Environment
 
@@ -88,13 +89,14 @@ See `.env.example`. The important ones:
 
 | Variable | Purpose |
 |---|---|
-| `NEXT_PUBLIC_APP_URL` | canonical site URL used in metadata, user-agent, sitemap, Stripe return URLs |
+| `NEXT_PUBLIC_APP_URL` | canonical site URL used in metadata, user-agent, sitemap, billing return URLs |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | support/legal contact |
 | `NEXT_PUBLIC_SECURITY_EMAIL` | vulnerability reports |
 | `DATABASE_URL` | Postgres connection string (include `sslmode=require`) |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` / `CLERK_SECRET_KEY` | accounts (Clerk) |
-| `STRIPE_SECRET_KEY` / `STRIPE_PRICE_ID` | Pro subscriptions |
-| `STRIPE_WEBHOOK_SECRET` | Stripe webhook signature verification |
+| `DODO_PAYMENTS_API_KEY` / `DODO_PAYMENTS_PRODUCT_ID` | Pro subscriptions |
+| `DODO_PAYMENTS_ENVIRONMENT` | `test_mode` or `live_mode` |
+| `DODO_PAYMENTS_WEBHOOK_KEY` | Dodo webhook signature verification |
 | `UPSTASH_REDIS_REST_URL` / `_TOKEN` | distributed rate limiting |
 | `ERROR_WEBHOOK_URL` | Slack/Discord/generic JSON error alerts |
 | `SCANNER_URL` / `SCANNER_TOKEN` | use the Go scanner service when both are set |
@@ -126,7 +128,7 @@ npm test
 - `services/scanner/` - Go scan service (preferred engine, tests, Dockerfile)
 - `src/lib/auth.ts` - Clerk session helpers (optional at build time)
 - `src/lib/entitlements.ts` - plan rules (free vs pro, deep-scan access)
-- `src/lib/billing.ts` - Stripe client and subscription mapping
+- `src/lib/billing.ts` - Dodo Payments client, subscription mapping, webhook signatures
 - `src/lib/store.ts` - storage abstraction (Postgres or local file)
 - `src/lib/db.ts` - Postgres queries and pool
 - `src/lib/rate-limit.ts` - Upstash or in-memory rate limiting
@@ -138,9 +140,9 @@ npm test
 ## API
 
 - `POST /api/scan` - run a scan (`{ "url": "https://example.com", "mode": "fast" }`; `deep` requires Pro or the internal deep-scan key)
-- `POST /api/billing/checkout` - start Stripe Checkout (signed in)
-- `POST /api/billing/portal` - open the Stripe Customer Portal (signed in)
-- `POST /api/billing/webhook` - Stripe subscription sync (signature verified)
+- `POST /api/billing/checkout` - start Dodo Payments checkout (signed in)
+- `POST /api/billing/portal` - open the Dodo customer portal (signed in)
+- `POST /api/billing/webhook` - subscription sync (signature verified)
 - `POST /api/waitlist` - join the waitlist (`{ "email": "you@example.com" }`)
 - `GET /api/report/[id]` - JSON report
 - `GET /api/report/[id]/pdf` - PDF report

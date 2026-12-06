@@ -11,7 +11,7 @@
 | **V1** | Fast Scan Foundation | Public, deterministic pre-launch scan with credible evidence/report | **Shipped** |
 | **V1.1** | Launch Hardening | Production-ready release, QA, deploy, persistence, legal/ops basics | **Shipped** |
 | **V1.2** | Scanner Service | Go scan engine, contract validation, automatic fallback, CI parity | **Shipped** |
-| **V2.0** | Productize & Persist | Accounts, DB, scan history, entitlements, Stripe billing | **Shipped** |
+| **V2.0** | Productize & Persist | Accounts, DB, scan history, entitlements, Dodo Payments billing | **Shipped** |
 | **V2.1** | Pro Depth | Scan diffs, fix workflow, owned reports, priority guidance | **Next** |
 | **V2.2** | Deep Audit Engine | Sandboxed agentic/authenticated/repo/runtime audits | Planned |
 | **V2.3** | Monitor | Continuous assurance, alerts, verify-fix, trust freshness | Planned |
@@ -103,7 +103,7 @@ Shipped:
 - **Scan history**: scans run while signed in are stored against the user and listed on `/dashboard`, with report links and receipts.
 - **Data model**: `users`, `subscriptions`, `billing_events`, plus `scans.user_id` and `scans.mode`. Additive, idempotent migration in `db/schema.sql`.
 - **Entitlements**: `free` and `pro`; deep scan and history are Pro. Plan comes from the subscription status (`active`, `trialing`, `past_due` = Pro).
-- **Billing**: Stripe Checkout, Customer Portal, signature-verified webhooks, idempotent event handling, and a clear disabled state when keys are missing.
+- **Billing**: Dodo Payments checkout, customer portal, signature-verified webhooks, idempotent event handling, and a clear disabled state when keys are missing.
 - **Observability**: structured logs for checkout, webhook handling, and webhook failures.
 
 Not yet in V2.0 (moved to V2.1):
@@ -225,6 +225,6 @@ Not yet in V2.0 (moved to V2.1):
 
 1. **Finish V1 shipping**: production deploy, domain, live Postgres verification, attorney review.
 2. **Start V2.0**: schema migrations + auth + scan history.
-3. **Then V2.1**: Stripe + Full Report, with entitlements replacing the deep-scan key gate.
+3. **Then V2.1**: Payment provider billing + Full Report, with entitlements replacing the deep-scan key gate.
 4. **Then V2.2/V2.3**: sandboxed deep audit and monitor, based on user demand and safety readiness.
 5. **Paid-value gap to close after accounts exist**: authenticated crawling, multi-page/API checks, dependency/CVE checks, runtime drift, fix verification. Current deep scan is a foundation, not a standalone $29 product.

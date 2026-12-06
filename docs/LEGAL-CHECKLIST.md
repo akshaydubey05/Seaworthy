@@ -15,7 +15,7 @@ This is a practical checklist for a solo founder. It is **not legal advice**.
 
 - [ ] Have Terms/Privacy reviewed by a lawyer in your jurisdiction.
 - [ ] Add refund/cancellation terms that match your payment provider.
-- [ ] Add business/tax details required by your payment provider (Stripe/Paddle/Lemon Squeezy etc.).
+- [ ] Add business/tax details required by your payment provider (Dodo Payments is merchant of record; confirm what it needs for invoices/tax).
 - [ ] Make sure pricing page says what is included and what is not.
 - [ ] If storing user accounts/emails, be clear about data retention and deletion requests.
 

@@ -223,35 +223,40 @@ and handles Google sign-in, so this codebase never touches raw passwords.
 
 Without Clerk keys the site still runs; `/dashboard` explains what is missing.
 
-### Stripe = payments (who is paying)
+### Dodo Payments = payments (who is paying)
 
-Stripe hosts the checkout page, stores card details, and handles invoices and
-cancellations. Card data never touches Seaworthy.
+Dodo Payments is a **merchant of record**: it hosts the checkout page, stores
+card details, calculates and remits sales tax/VAT, and sends invoices. Card data
+never touches Seaworthy.
 
-1. Create a Stripe account and stay in **Test mode**.
+1. Create a Dodo Payments account and stay in **Test mode**.
 2. Create a product "Seaworthy Pro" with a recurring **$29/month** price.
-3. Put the secret key and price id in `.env.local`:
+3. Put the API key and product id in `.env.local`:
 
    ```bash
-   STRIPE_SECRET_KEY=sk_test_...
-   STRIPE_PRICE_ID=price_...
+   DODO_PAYMENTS_API_KEY=dodo_test_...
+   DODO_PAYMENTS_PRODUCT_ID=pdt_...
+   DODO_PAYMENTS_ENVIRONMENT=test_mode
    ```
 
-4. Forward webhooks locally:
+4. Add a webhook endpoint pointing at your tunnel (Dodo cannot reach
+   `localhost`). Start a tunnel, then set the URL in **Developer → Webhooks**:
 
    ```bash
-   stripe listen --forward-to localhost:3000/api/billing/webhook
+   npx localtunnel --port 3000
+   # https://<tunnel>.loca.lt/api/billing/webhook
    ```
 
-   Copy the printed `whsec_...` into `STRIPE_WEBHOOK_SECRET` and restart dev.
-5. Sign in, open `/dashboard`, click **Upgrade to Pro**, and pay with
-   `4242 4242 4242 4242`. The dashboard flips to Pro when the webhook arrives.
-6. When ready, create the same price in live mode and swap the three Stripe
-   values in Vercel.
+   Subscribe to the `subscription.*` events and copy the signing key
+   (`whsec_...`) into `DODO_PAYMENTS_WEBHOOK_KEY`, then restart dev.
+5. Sign in, open `/dashboard`, click **Upgrade to Pro**, and pay with a Dodo
+   test card. The dashboard flips to Pro when the webhook arrives.
+6. When ready, create the same product in live mode and swap the values in
+   Vercel (`dodo_live_...` key, `DODO_PAYMENTS_ENVIRONMENT=live_mode`).
 
 Billing needs `DATABASE_URL`, because subscriptions are stored in Postgres. If
-either Stripe key is missing, upgrades are disabled with a clear message instead
-of failing silently.
+the API key or product id is missing, upgrades are disabled with a clear message
+instead of failing silently.
 
 ### What each plan gets
 
@@ -264,7 +269,7 @@ of failing silently.
 ## 9. Privacy and payments update (V2)
 
 Because V2 now processes accounts and payments, the Privacy Policy must name
-Clerk and Stripe as processors, and the Terms should describe the $29/month
-subscription, renewal, and cancellation. Both pages already mention them; read
-them and make sure they match what you actually do. Section 6 above still
-applies: this is a draft, not legal advice.
+Clerk and Dodo Payments as processors, and the Terms should describe the
+$29/month subscription, renewal, and cancellation. Both pages already mention
+them; read them and make sure they match what you actually do. Section 6 above
+still applies: this is a draft, not legal advice.

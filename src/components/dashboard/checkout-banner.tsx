@@ -26,7 +26,7 @@ export function CheckoutBanner() {
       )}
       <span>
         {success
-          ? "Payment received. Pro access unlocks within a few seconds — refresh if it still says Free."
+          ? "Checkout complete. Pro access activates once Dodo confirms the subscription — refresh if it still says Free."
           : "Checkout canceled. Nothing was charged."}
       </span>
     </div>

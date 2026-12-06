@@ -64,12 +64,12 @@ export function BillingActions({ plan, billingConfigured, hasCustomer }: Props) 
       </button>
       {!billingConfigured ? (
         <p className="text-[11px] leading-5 text-[var(--muted)]">
-          Add <code className="font-mono">STRIPE_SECRET_KEY</code> and{" "}
-          <code className="font-mono">STRIPE_PRICE_ID</code> to enable upgrades.
+          Add <code className="font-mono">DODO_PAYMENTS_API_KEY</code> and{" "}
+          <code className="font-mono">DODO_PAYMENTS_PRODUCT_ID</code> to enable upgrades.
         </p>
       ) : (
         <p className="text-[11px] leading-5 text-[var(--muted)]">
-          Secure checkout by Stripe. Cancel any time from the billing portal.
+          Secure checkout by Dodo Payments. Cancel any time from the billing portal.
         </p>
       )}
       {error && <p className="text-[11px] leading-5 text-[#ffb1b1]">{error}</p>}

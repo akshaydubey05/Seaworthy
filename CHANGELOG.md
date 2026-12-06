@@ -6,6 +6,15 @@ The format is based on Keep a Changelog, and versions follow SemVer tags (`vMAJO
 
 ## [Unreleased]
 
+### Changed
+- Billing moved from Stripe to **Dodo Payments** (merchant of record). Checkout, customer portal, and webhook subscription sync now use Dodo's API and Standard Webhooks signatures.
+- Environment variables renamed: `DODO_PAYMENTS_API_KEY`, `DODO_PAYMENTS_PRODUCT_ID`, `DODO_PAYMENTS_ENVIRONMENT`, `DODO_PAYMENTS_WEBHOOK_KEY`.
+- Database columns are provider-neutral (`users.billing_customer_id`, `subscriptions.billing_*`, `subscriptions.product_id`); the migration renames Stripe-era columns in place without losing rows.
+- Billing tests now cover Dodo subscription mapping, environment/base-URL selection, and webhook signature verification (valid, tampered, wrong secret, stale timestamp).
+
+### Removed
+- `stripe` npm dependency and all Stripe billing code. Stripe remains a scan-detection topic (exposed keys are still a finding), not our payment processor.
+
 ## [2.0.1] - 2026-11-30
 
 ### Changed

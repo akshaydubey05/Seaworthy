@@ -30,9 +30,9 @@ export default function PrivacyPage() {
           your account identifier, email address, and the scans you run while signed in.
         </p>
         <p>
-          <strong className="text-[var(--text)]/85">Billing data.</strong> Paid subscriptions are processed by Stripe.
-          We receive a customer identifier and subscription status (plan, renewal date, cancellation state). We never
-          receive or store card numbers or CVC codes.
+          <strong className="text-[var(--text)]/85">Billing data.</strong> Paid subscriptions are processed by Dodo
+          Payments, a merchant of record. We receive a customer identifier and subscription status (plan, renewal date,
+          cancellation state). We never receive or store card numbers or CVC codes.
         </p>
       </LegalSection>
 
@@ -59,9 +59,9 @@ export default function PrivacyPage() {
 
       <LegalSection title="4. Sharing and subprocessors">
         <p>
-          We use service providers for hosting, database storage, authentication (Clerk), payments (Stripe), rate
-          limiting, error monitoring, and email delivery. They process data on our behalf under appropriate terms. We
-          may also disclose data if required by law, to protect rights and safety, or as part of a merger or
+          We use service providers for hosting, database storage, authentication (Clerk), payments (Dodo Payments),
+          rate limiting, error monitoring, and email delivery. They process data on our behalf under appropriate terms.
+          We may also disclose data if required by law, to protect rights and safety, or as part of a merger or
           acquisition.
         </p>
         <p>

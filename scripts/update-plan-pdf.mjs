@@ -105,7 +105,7 @@ bullets(["Deploy, DB persistence, rate limiting/abuse protection, monitoring, QA
 h2("V2.0 — Productize & Persist");
 bullets(["Accounts/auth, scan history, workspaces/projects, entitlements, observability, admin basics."]);
 h2("V2.1 — Paid Full Report");
-bullets(["$19 one-time report, Stripe billing, full evidence/fix prompts, share/PDF, scan diffs."]);
+bullets(["$19 one-time report, Dodo Payments billing, full evidence/fix prompts, share/PDF, scan diffs."]);
 h2("V2.2 — Deep Audit Engine");
 bullets(["Sandboxed 20-45m agentic audits, authenticated/repo/dependency/cloud checks, Cloudflare skill taxonomy with attribution/no endorsement, human validation."]);
 h2("V2.3 — Monitor");

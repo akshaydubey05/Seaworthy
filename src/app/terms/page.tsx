@@ -50,8 +50,9 @@ export default function TermsPage() {
 
       <LegalSection title="4. Accounts, paid features, and billing">
         <p>
-          Some features require an account. Accounts are provided through Clerk, and paid subscriptions are processed by
-          Stripe. If you purchase a paid plan, the price, scope, and renewal terms shown at checkout apply.
+          Some features require an account. Accounts are provided through Clerk, and paid subscriptions are processed
+          by Dodo Payments as merchant of record. If you purchase a paid plan, the price, scope, and renewal terms shown
+          at checkout apply.
         </p>
         <p>
           Pro is a recurring subscription (currently $29/month) that renews automatically until canceled. You can cancel
