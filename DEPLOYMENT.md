@@ -32,6 +32,10 @@ Dodo Payments is a **merchant of record**, so it hosts checkout, processes cards
 
 1. Create a Dodo Payments account at [app.dodopayments.com](https://app.dodopayments.com) and stay in **Test mode** first.
 2. Create a product "Seaworthy Pro" with a recurring price of **$29/month** (billing interval: month). Copy the product id (`pdt_...`).
+   **Important:** set the product's subscription period longer than the payment
+   frequency (for example a 20-year period with monthly billing). If the period
+   equals the frequency, Dodo treats it as a single cycle and the subscription
+   expires after one payment instead of renewing.
 3. Copy an API key from **Developer → API Keys** into `DODO_PAYMENTS_API_KEY`.
 4. Set `DODO_PAYMENTS_PRODUCT_ID` to the product id and `DODO_PAYMENTS_ENVIRONMENT=test_mode`.
 5. Add a webhook endpoint: `https://your-domain.com/api/billing/webhook`.

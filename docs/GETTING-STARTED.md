@@ -230,7 +230,10 @@ card details, calculates and remits sales tax/VAT, and sends invoices. Card data
 never touches Seaworthy.
 
 1. Create a Dodo Payments account and stay in **Test mode**.
-2. Create a product "Seaworthy Pro" with a recurring **$29/month** price.
+2. Create a product "Seaworthy Pro" with a recurring **$29/month** price. Set
+   the subscription period longer than the billing frequency (for example a
+   20-year period billed monthly); if they match, Dodo expires the subscription
+   after one cycle instead of renewing it.
 3. Put the API key and product id in `.env.local`:
 
    ```bash
