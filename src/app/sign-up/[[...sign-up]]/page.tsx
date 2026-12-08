@@ -26,7 +26,7 @@ async function SignUpContent() {
             ["03", "Use Pro deep scans when ready"],
           ].map(([index, item]) => (
             <li key={index} className="flex gap-4 py-2.5 text-[12.5px] text-ink-2 first:pt-0 last:pb-0">
-              <span className="num text-[10px] leading-5 text-muted">{index}</span>
+              <span className="num text-[11px] leading-5 text-muted">{index}</span>
               {item}
             </li>
           ))}

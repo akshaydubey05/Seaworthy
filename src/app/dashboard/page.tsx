@@ -119,7 +119,7 @@ async function DashboardContent() {
               hasCustomer={Boolean(planState.status)}
             />
             {planState.status === "past_due" && (
-              <p className="mt-3 text-[11px] leading-5 text-warn">
+              <p className="mt-3 text-[0.75rem] leading-5 text-warn">
                 The last payment failed. Pro stays on for a short grace period, so update your card in the billing
                 portal.
               </p>
@@ -186,7 +186,7 @@ async function DashboardContent() {
             ].map(([label, value]) => (
               <div key={label} className="px-3 py-3 first:pl-0 last:pr-0">
                 <div className="num text-lg leading-none text-ink">{value}</div>
-                <div className="label mt-1 text-[10.5px]">{label}</div>
+                <div className="label mt-1 text-[11px]">{label}</div>
               </div>
             ))}
           </div>
