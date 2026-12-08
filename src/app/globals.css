@@ -5,7 +5,7 @@
  * axes: dark/grotesk-sans/chromatic-lime · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: hero density, so the console carries the mass and the head stays four words */
 /* waive 39b 40 41: Clerk-rendered auth controls (third-party DOM/styles) may fall outside our size/contrast tokens on /sign-in and /sign-up; our shell and appearance variables are constrained. */
-/* waive 44c 77 78 79: document routes (/privacy, /security, /terms, /report/[id]) use a document hero, reading measure, and quiet section heads instead of a landing hero or marketing sections. */
+/* waive 44c 59 77 78 79: document routes (/privacy, /security, /terms, /report/[id]) use a document hero, reading measure, and quiet section heads instead of a landing hero or marketing sections; the report's finding groups sit close on purpose so the document reads as one receipt. */
 
 @import "./tokens.css";
 @import "./base.css" layer(base);

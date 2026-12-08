@@ -64,37 +64,39 @@ async function ReportBody({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <main className="container py-10 sm:py-14">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-5">
-        <Link href="/" className="btn btn-secondary"><ArrowLeft size={14} /> Back to Seaworthy</Link>
-        <a className="btn btn-primary" href={`/api/report/${scan.receiptId}/pdf`}><Download size={14} /> Download PDF</a>
-      </div>
-
-      <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="num text-[clamp(2rem,5vw,3.2rem)] font-medium tracking-[-0.04em]">{scan.receiptId}</h1>
-          <p className="label mt-2">{scan.mode === "deep" ? "Deep scan" : "Fast scan"}</p>
-          <p className="mt-2 break-all text-[13px] text-ink-2">{scan.finalUrl || scan.url}</p>
+      <header className="mb-8 border-b border-rule pb-6">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <Link href="/" className="btn btn-secondary"><ArrowLeft size={14} /> Back to Seaworthy</Link>
+          <a className="btn btn-primary" href={`/api/report/${scan.receiptId}/pdf`}><Download size={14} /> Download PDF</a>
         </div>
-      </div>
 
-      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {[
-          ["Exposure score", `${scan.score}/100`],
-          ["Hardening", hardeningScore === null ? "n/a" : `${hardeningScore}/100`],
-          ["Coverage", `${scan.coverage}%`],
-          ["Checks", `${scan.checksRun}/${scan.checksTotal}`],
-        ].map(([label, value]) => (
-          <div key={label} className="well rounded-card border border-rule p-4">
-            <div className="label mb-2 text-[11px]">{label}</div>
-            <div className="num text-[1.3rem] leading-none text-ink">{value}</div>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h1 className="num text-[clamp(2rem,5vw,3.2rem)] font-medium tracking-[-0.04em]">{scan.receiptId}</h1>
+            <p className="label mt-2">{scan.mode === "deep" ? "Deep scan" : "Fast scan"}</p>
+            <p className="mt-2 break-all text-[13px] text-ink-2">{scan.finalUrl || scan.url}</p>
           </div>
-        ))}
-      </div>
+        </div>
+
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[
+            ["Exposure score", `${scan.score}/100`],
+            ["Hardening", hardeningScore === null ? "n/a" : `${hardeningScore}/100`],
+            ["Coverage", `${scan.coverage}%`],
+            ["Checks", `${scan.checksRun}/${scan.checksTotal}`],
+          ].map(([label, value]) => (
+            <div key={label} className="well rounded-card border border-rule p-4">
+              <div className="label mb-2 text-[11px]">{label}</div>
+              <div className="num text-[1.3rem] leading-none text-ink">{value}</div>
+            </div>
+          ))}
+        </div>
+      </header>
 
       <div className="panel mb-6 p-6 sm:p-7">
         <h2 className="mb-2 text-[15px]">Summary</h2>
         <p className="text-[13.5px] leading-7 text-ink-2">{scan.summary}</p>
-        <div className="mt-4 flex items-start gap-2 rounded-card border border-rule bg-paper p-3 text-[11.5px] leading-6 text-ink-2">
+        <div className="mt-4 flex items-start gap-2 rounded-card border border-rule bg-paper p-3 text-[0.75rem] leading-6 text-ink-2">
           <Info size={13} className="mt-1 shrink-0" />
           <span>
             A finding is a signal from one public page, not proof of exploitability. <strong className="text-ink">Exposure</strong> findings
@@ -102,7 +104,7 @@ async function ReportBody({ params }: { params: Promise<{ id: string }> }) {
             exposure score.
           </span>
         </div>
-        <p className="mt-4 flex items-start gap-2 text-[11.5px] leading-6 text-ink-2">
+        <p className="mt-4 flex items-start gap-2 text-[0.75rem] leading-6 text-ink-2">
           <LockKeyhole size={13} className="mt-0.5 shrink-0" />
           <span>Best-effort automated review. Not a penetration test or certification. Findings should be validated before production decisions.</span>
         </p>
