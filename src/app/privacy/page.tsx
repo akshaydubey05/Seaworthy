@@ -15,22 +15,22 @@ export default function PrivacyPage() {
     >
       <LegalSection title="1. Data we collect">
         <p>
-          <strong className="text-[var(--text)]/85">Scan data.</strong> When you run a scan, we process the URL you
+          <strong>Scan data.</strong> When you run a scan, we process the URL you
           submit, the public response from that URL, generated findings, evidence snippets, scores, coverage, and
           timestamps. We also collect limited technical data such as request time, IP-derived rate-limit identifiers,
           user agent, and error logs.
         </p>
         <p>
-          <strong className="text-[var(--text)]/85">Waitlist data.</strong> If you join the waitlist, we collect your
+          <strong>Waitlist data.</strong> If you join the waitlist, we collect your
           email address, the signup source, and the time of signup.
         </p>
         <p>
-          <strong className="text-[var(--text)]/85">Account data.</strong> When you create an account, our
+          <strong>Account data.</strong> When you create an account, our
           authentication provider (Clerk) processes your email address, sign-in method, and session cookies. We store
           your account identifier, email address, and the scans you run while signed in.
         </p>
         <p>
-          <strong className="text-[var(--text)]/85">Billing data.</strong> Paid subscriptions are processed by Dodo
+          <strong>Billing data.</strong> Paid subscriptions are processed by Dodo
           Payments, a merchant of record. We receive a customer identifier and subscription status (plan, renewal date,
           cancellation state). We never receive or store card numbers or CVC codes.
         </p>
@@ -38,7 +38,7 @@ export default function PrivacyPage() {
 
       <LegalSection title="2. How we use data">
         <p>We use data to:</p>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul>
           <li>run scans and generate reports;</li>
           <li>maintain receipts and let you revisit reports;</li>
           <li>prevent abuse, enforce rate limits, and secure the service;</li>
@@ -82,7 +82,7 @@ export default function PrivacyPage() {
           We use access controls, encryption in transit, rate limiting, secret redaction in logs, and least-privilege
           infrastructure. No system is perfectly secure. If you believe you have found a vulnerability, please follow
           our{" "}
-          <a className="underline decoration-[var(--line-strong)] underline-offset-2 hover:text-[var(--text)]" href="/security">
+          <a href="/security">
             responsible disclosure policy
           </a>
           .
@@ -100,7 +100,7 @@ export default function PrivacyPage() {
         <p>
           Depending on where you live, you may have rights to access, correct, delete, restrict, or export your personal
           data, and to object to certain processing. To make a request, email{" "}
-          <a className="underline decoration-[var(--line-strong)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.contactEmail)}>
+          <a href={mailto(site.contactEmail)}>
             {site.contactEmail}
           </a>
           . We may need to verify your identity before acting.
@@ -128,11 +128,11 @@ export default function PrivacyPage() {
       <LegalSection title="12. Contact">
         <p>
           Privacy questions:{" "}
-          <a className="underline decoration-[var(--line-strong)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.contactEmail)}>
+          <a href={mailto(site.contactEmail)}>
             {site.contactEmail}
           </a>
           . Security reports:{" "}
-          <a className="underline decoration-[var(--line-strong)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.securityEmail)}>
+          <a href={mailto(site.securityEmail)}>
             {site.securityEmail}
           </a>
           .

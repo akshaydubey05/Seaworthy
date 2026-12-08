@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08090a",
+  themeColor: "#0d1114",
 };
 
 const clerkEnabled = Boolean(
@@ -57,33 +57,33 @@ const clerkEnabled = Boolean(
 
 const clerkAppearance = {
   variables: {
-    colorPrimary: "#c8f36a",
-    colorBackground: "#0d0f12",
-    colorText: "#e8ebee",
-    colorTextSecondary: "#8b939c",
-    colorInputBackground: "#090b0d",
-    colorInputText: "#e8ebee",
-    colorDanger: "#ff8278",
-    colorSuccess: "#c8f36a",
-    borderRadius: "8px",
+    colorPrimary: "var(--color-accent)",
+    colorBackground: "var(--color-paper-2)",
+    colorText: "var(--color-ink)",
+    colorTextSecondary: "var(--color-ink-2)",
+    colorInputBackground: "var(--color-paper)",
+    colorInputText: "var(--color-ink)",
+    colorDanger: "var(--color-error)",
+    colorSuccess: "var(--color-accent)",
+    borderRadius: "4px",
     fontFamily: "var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif",
   },
   elements: {
     rootBox: "w-full",
-    card: "shadow-none border border-[#1b1f24] bg-[#0d0f12]",
-    headerTitle: "tracking-[-0.03em] text-[#e8ebee]",
-    headerSubtitle: "text-[#8b939c]",
-    socialButtonsBlockButton: "border-[#2b3037] bg-transparent hover:bg-[#111418] text-[#e8ebee]",
-    formFieldLabel: "text-[#8b939c]",
-    formFieldInput: "bg-[#090b0d] border-[#2b3037] text-[#e8ebee]",
-    formButtonPrimary: "bg-[#c8f36a] text-[#08090a] hover:bg-[#d9fa8c] font-semibold normal-case tracking-normal",
-    footerActionLink: "text-[#c8f36a] hover:text-[#d9fa8c]",
-    identityPreviewText: "text-[#e8ebee]",
-    identityPreviewEditButton: "text-[#c8f36a]",
-    formFieldInputShowPasswordButton: "text-[#8b939c] hover:text-[#e8ebee]",
-    dividerLine: "bg-[#1b1f24]",
-    dividerText: "text-[#8b939c]",
-    alertText: "text-[#e8ebee]",
+    card: "shadow-none border border-rule bg-paper-2",
+    headerTitle: "tracking-[-0.03em] text-ink",
+    headerSubtitle: "text-ink-2",
+    socialButtonsBlockButton: "border-rule-2 bg-transparent hover:bg-paper-3 text-ink",
+    formFieldLabel: "text-ink-2",
+    formFieldInput: "bg-paper border-rule-2 text-ink",
+    formButtonPrimary: "bg-accent text-accent-ink hover:bg-accent-hi font-medium normal-case tracking-normal",
+    footerActionLink: "text-accent hover:text-accent-hi",
+    identityPreviewText: "text-ink",
+    identityPreviewEditButton: "text-accent",
+    formFieldInputShowPasswordButton: "text-ink-2 hover:text-ink",
+    dividerLine: "bg-rule",
+    dividerText: "text-ink-2",
+    alertText: "text-ink",
   },
 } as const;
 

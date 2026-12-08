@@ -15,20 +15,19 @@ async function SignInContent() {
   const configured = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
   return (
     <AuthShell
-      eyebrow="Secure access"
       title="Check before"
       accent="you ship."
-      description="Sign in to save scans, track fixes, and unlock deep checks. Your launch signals stay in one place."
+      description="Sign in to save scans, track fixes, and use deep checks. Your launch signals stay in one place."
       aside={
-        <dl className="grid grid-cols-3 divide-x divide-[var(--line)]">
+        <dl className="grid grid-cols-3 divide-x divide-rule">
           {[
             ["34", "Fast checks"],
             ["42", "Deep checks"],
             ["0–100", "Exposure score"],
           ].map(([value, label]) => (
             <div key={label} className="px-4 first:pl-0 last:pr-0">
-              <dt className="font-mono text-[15px] text-[var(--accent)]">{value}</dt>
-              <dd className="mt-1 text-[11px] text-[var(--muted)]">{label}</dd>
+              <dt className="num text-[15px] text-accent">{value}</dt>
+              <dd className="label mt-1 text-[11px]">{label}</dd>
             </div>
           ))}
         </dl>
@@ -38,10 +37,10 @@ async function SignInContent() {
         <SignIn appearance={inlineAppearance} />
       ) : (
         <div className="p-4">
-          <h2 className="mb-2 text-[16px] font-medium tracking-[-0.02em]">Sign-in not configured</h2>
-          <p className="text-[12.5px] leading-6 text-[var(--muted)]">
+          <h2 className="mb-2 text-[16px]">Sign-in not configured</h2>
+          <p className="text-[12.5px] leading-6 text-ink-2">
             Add Clerk keys to enable accounts. Locally:{" "}
-            <code className="font-mono text-[var(--text)]">npx clerk@latest init</code>.
+            <code className="num text-ink">npx clerk@latest init</code>.
           </p>
         </div>
       )}
@@ -51,7 +50,7 @@ async function SignInContent() {
 
 export default function SignInPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[var(--bg)]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-paper" />}>
       <SignInContent />
     </Suspense>
   );

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { AuthControls } from "@/components/auth-controls";
-import { SeaworthyMark } from "@/components/brand";
+import { Wordmark } from "@/components/brand";
 
 const links = [
   { href: "/#how", label: "How it works" },
@@ -16,16 +16,11 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="site-header sticky top-0 z-50">
-      <div className="container flex h-[60px] items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)} aria-label="Seaworthy home">
-          <span className="grid h-8 w-8 place-items-center rounded-[5px] bg-[var(--accent)] text-[#08090a]">
-            <SeaworthyMark className="h-4 w-4" />
-          </span>
-          <span className="text-[14px] font-semibold tracking-[-0.02em]">Seaworthy</span>
-        </Link>
+    <header className="site-header">
+      <div className="container flex h-16 items-center justify-between gap-4">
+        <Wordmark onClick={() => setOpen(false)} />
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 text-[12.5px] text-[var(--muted)] md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
           {links.map((l) => (
             <a key={l.href} href={l.href} className="nav-link">
               {l.label}
@@ -34,13 +29,13 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/#scan" className="btn btn-primary hidden !min-h-9 !px-3.5 !text-[12.5px] sm:inline-flex">
+          <Link href="/#scan" className="btn btn-primary hidden sm:inline-flex">
             Run scan
           </Link>
-          <AuthControls />
+          <AuthControls compact />
           <button
             type="button"
-            className="btn btn-ghost !min-h-9 !w-9 !px-0 md:hidden"
+            className="btn btn-secondary w-11 px-0 lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -55,19 +50,22 @@ export function SiteHeader() {
 
       <div
         id="mobile-nav"
-        className={`overflow-hidden border-t border-[var(--line)] bg-[var(--bg)] transition-[max-height,opacity] duration-200 md:hidden ${open ? "max-h-72 opacity-100" : "max-h-0 border-transparent opacity-0"}`}
+        className={`border-t border-rule bg-paper lg:hidden ${open ? "block" : "hidden"}`}
       >
         <nav aria-label="Mobile" className="container flex flex-col py-2">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="rounded-[5px] px-2 py-3 text-[13px] text-[var(--muted)] transition-colors hover:bg-[var(--bg-card)] hover:text-[var(--text)]"
+              className="nav-link px-0"
               onClick={() => setOpen(false)}
             >
               {l.label}
             </a>
           ))}
+          <Link href="/#scan" className="btn btn-primary mt-2 w-full sm:hidden" onClick={() => setOpen(false)}>
+            Run scan
+          </Link>
         </nav>
       </div>
     </header>

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function SeaworthyMark({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="none">
@@ -22,5 +24,26 @@ export function SeaworthyMark({ className = "" }: { className?: string }) {
         strokeLinejoin="round"
       />
     </svg>
+  );
+}
+
+export function Wordmark({
+  className = "",
+  markClassName = "h-4 w-4",
+  textClassName = "text-[0.9375rem] font-semibold",
+  onClick,
+}: {
+  className?: string;
+  markClassName?: string;
+  textClassName?: string;
+  onClick?: () => void;
+}) {
+  return (
+    <Link href="/" className={`inline-flex items-center gap-2.5 ${className}`} aria-label="Seaworthy home" onClick={onClick}>
+      <span className="grid h-8 w-8 flex-none place-items-center rounded-[4px] bg-accent text-accent-ink">
+        <SeaworthyMark className={markClassName} />
+      </span>
+      <span className={`text-ink ${textClassName}`}>Seaworthy</span>
+    </Link>
   );
 }

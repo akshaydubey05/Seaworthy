@@ -14,29 +14,26 @@ const configured = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
 export function AuthControls({ compact = false }: { compact?: boolean }) {
   if (!configured) {
     return (
-      <Link href="/sign-in" className={`btn btn-ghost ${compact ? "!min-h-8 !px-2.5 !text-[11.5px]" : "!min-h-9 !px-3.5 !text-[12.5px]"}`}>
+      <Link href="/sign-in" className="btn btn-secondary">
         Sign in
       </Link>
     );
   }
 
   return (
-    <Suspense fallback={<span className="inline-block h-9 w-16 animate-pulse rounded-full bg-[var(--bg-card-strong)]" aria-hidden="true" />}>
+    <Suspense fallback={<span className="inline-block h-11 w-16 animate-pulse rounded-full bg-paper-3" aria-hidden="true" />}>
       <Show when="signed-out">
         <SignInButton mode="modal">
-          <button type="button" className={`btn btn-ghost ${compact ? "!min-h-8 !px-2.5 !text-[11.5px]" : "!min-h-9 !px-3.5 !text-[12.5px]"}`}>
+          <button type="button" className="btn btn-secondary">
             Sign in
           </button>
         </SignInButton>
       </Show>
       <Show when="signed-in">
-        <Link
-          href="/dashboard"
-          className={`btn btn-ghost ${compact ? "!min-h-8 !px-2.5 !text-[11.5px]" : "!min-h-9 !px-3.5 !text-[12.5px]"}`}
-        >
+        <Link href="/dashboard" className="btn btn-secondary">
           Dashboard
         </Link>
-        <UserButton appearance={{ elements: { avatarBox: compact ? "h-8 w-8" : "h-9 w-9" } }} />
+        <UserButton appearance={{ elements: { avatarBox: compact ? "h-9 w-9" : "h-10 w-10" } }} />
       </Show>
     </Suspense>
   );

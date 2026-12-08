@@ -34,7 +34,7 @@ export function BillingActions({ plan, billingConfigured, hasCustomer }: Props) 
       <div className="grid gap-2">
         <button
           type="button"
-          className="btn btn-ghost w-full !min-h-10 !text-[13px]"
+          className="btn btn-secondary w-full"
           onClick={() => go("portal")}
           disabled={!billingConfigured || !hasCustomer || busy !== null}
         >
@@ -42,11 +42,9 @@ export function BillingActions({ plan, billingConfigured, hasCustomer }: Props) 
           Manage billing
         </button>
         {!billingConfigured && (
-          <p className="text-[11px] leading-5 text-[var(--muted)]">
-            Billing keys are not configured on this deployment.
-          </p>
+          <p className="label text-[11px]">Billing keys are not configured on this deployment.</p>
         )}
-        {error && <p className="text-[11px] leading-5 text-[#ffb1b1]">{error}</p>}
+        {error && <p className="text-[11px] leading-5 text-error">{error}</p>}
       </div>
     );
   }
@@ -55,24 +53,24 @@ export function BillingActions({ plan, billingConfigured, hasCustomer }: Props) 
     <div className="grid gap-2">
       <button
         type="button"
-        className="btn btn-primary w-full !min-h-10 !text-[13px]"
+        className="btn btn-primary w-full"
         onClick={() => go("checkout")}
         disabled={!billingConfigured || busy !== null}
       >
         {busy === "checkout" ? <Loader2 size={15} className="animate-spin" /> : <ArrowUpRight size={15} />}
-        Upgrade to Pro · $29/mo
+        Upgrade to Pro, $29/mo
       </button>
       {!billingConfigured ? (
-        <p className="text-[11px] leading-5 text-[var(--muted)]">
-          Add <code className="font-mono">DODO_PAYMENTS_API_KEY</code> and{" "}
-          <code className="font-mono">DODO_PAYMENTS_PRODUCT_ID</code> to enable upgrades.
+        <p className="label text-[11px]">
+          Add <code className="num">DODO_PAYMENTS_API_KEY</code> and{" "}
+          <code className="num">DODO_PAYMENTS_PRODUCT_ID</code> to enable upgrades.
         </p>
       ) : (
-        <p className="text-[11px] leading-5 text-[var(--muted)]">
+        <p className="label text-[11px]">
           Secure checkout by Dodo Payments. Cancel any time from the billing portal.
         </p>
       )}
-      {error && <p className="text-[11px] leading-5 text-[#ffb1b1]">{error}</p>}
+      {error && <p className="text-[11px] leading-5 text-error">{error}</p>}
     </div>
   );
 }

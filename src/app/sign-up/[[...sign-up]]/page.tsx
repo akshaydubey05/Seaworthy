@@ -15,19 +15,18 @@ async function SignUpContent() {
   const configured = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
   return (
     <AuthShell
-      eyebrow="Create account"
       title="Ship with"
       accent="receipts."
       description="Create an account to save reports, track scan history, and upgrade when you need deep checks before launch."
       aside={
-        <ul className="divide-y divide-[var(--line)]">
+        <ul className="divide-y divide-rule">
           {[
             ["01", "Save scan history to your account"],
             ["02", "Download shareable PDF reports"],
-            ["03", "Unlock Pro deep scans when ready"],
+            ["03", "Use Pro deep scans when ready"],
           ].map(([index, item]) => (
-            <li key={index} className="flex gap-4 py-2.5 first:pt-0 last:pb-0 text-[12.5px] text-[var(--muted)]">
-              <span className="font-mono text-[10px] leading-5 text-[var(--muted-2)]">{index}</span>
+            <li key={index} className="flex gap-4 py-2.5 text-[12.5px] text-ink-2 first:pt-0 last:pb-0">
+              <span className="num text-[10px] leading-5 text-muted">{index}</span>
               {item}
             </li>
           ))}
@@ -38,10 +37,10 @@ async function SignUpContent() {
         <SignUp appearance={inlineAppearance} />
       ) : (
         <div className="p-4">
-          <h2 className="mb-2 text-[16px] font-medium tracking-[-0.02em]">Sign-up not configured</h2>
-          <p className="text-[12.5px] leading-6 text-[var(--muted)]">
+          <h2 className="mb-2 text-[16px]">Sign-up not configured</h2>
+          <p className="text-[12.5px] leading-6 text-ink-2">
             Add Clerk keys to enable accounts. Locally:{" "}
-            <code className="font-mono text-[var(--text)]">npx clerk@latest init</code>.
+            <code className="num text-ink">npx clerk@latest init</code>.
           </p>
         </div>
       )}
@@ -51,7 +50,7 @@ async function SignUpContent() {
 
 export default function SignUpPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[var(--bg)]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-paper" />}>
       <SignUpContent />
     </Suspense>
   );

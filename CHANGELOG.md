@@ -6,6 +6,16 @@ The format is based on Keep a Changelog, and versions follow SemVer tags (`vMAJO
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-08
+
+### Changed
+- Full visual redesign (Hallmark, modern-minimal): a counter hero built around the real scan console, hairline frames with corner ticks, and one lime signal on a graphite ground. Reworked the landing page, header/footer, auth screens, dashboard, report document, legal pages, and error/not-found states.
+- Locked the new system in `design.md` and split the styles into `src/app/tokens.css` (color, type, space, radius) and `src/app/base.css` (scaffold floor), imported from `globals.css`.
+- Carried every route, form, field, handler, link, id, claim, and test through the redesign; no backend behavior changed.
+
+### Removed
+- Unused legacy effects components: `ambient-fx.tsx`, `ascii-background.tsx`, and `reveal.tsx`.
+
 ## [2.2.0] - 2026-12-06
 
 ### Changed

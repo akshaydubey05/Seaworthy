@@ -10,14 +10,13 @@ export const metadata: Metadata = {
 export default function SecurityPage() {
   return (
     <LegalPage
-      eyebrow="Trust"
       title="Security & Responsible Disclosure"
       intro="We want to hear about security issues in Seaworthy. This page explains what is in scope, how to report, and what you can expect."
     >
       <LegalSection title="Report a vulnerability">
         <p>
           Email{" "}
-          <a className="underline decoration-[var(--line-strong)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.securityEmail, "Seaworthy vulnerability report")}>
+          <a href={mailto(site.securityEmail, "Seaworthy vulnerability report")}>
             {site.securityEmail}
           </a>{" "}
           with a description, reproduction steps, impact, and any supporting evidence. Please do not open a public issue
@@ -30,7 +29,7 @@ export default function SecurityPage() {
       </LegalSection>
 
       <LegalSection title="In scope">
-        <ul className="list-disc space-y-1 pl-5">
+        <ul>
           <li>The Seaworthy website, application, and public API.</li>
           <li>Authentication, authorization, and session handling (when accounts are enabled).</li>
           <li>Server-side request forgery, injection, and access-control issues in Seaworthy itself.</li>
@@ -39,7 +38,7 @@ export default function SecurityPage() {
       </LegalSection>
 
       <LegalSection title="Out of scope">
-        <ul className="list-disc space-y-1 pl-5">
+        <ul>
           <li>Applications scanned by Seaworthy. Those belong to their owners; report issues to them.</li>
           <li>Denial-of-service, volumetric testing, or social engineering.</li>
           <li>Reports from automated scanners without a demonstrated impact.</li>
@@ -69,7 +68,7 @@ export default function SecurityPage() {
           Seaworthy scans are best-effort automated reviews and are not a penetration test or certification. We apply
           security headers, rate limiting, SSRF protections, secret redaction, and least-privilege infrastructure to our
           own service. Our public health endpoint is available at{" "}
-          <a className="underline decoration-[var(--line-strong)] underline-offset-2 hover:text-[var(--text)]" href="/api/health">
+          <a href="/api/health">
             /api/health
           </a>
           .

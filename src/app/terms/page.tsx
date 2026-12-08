@@ -21,7 +21,7 @@ export default function TermsPage() {
           scores, coverage information, and related workflows. Features may be added, changed, or removed over time.
         </p>
         <p>
-          Unless a separate written agreement says otherwise, Seaworthy is a <strong className="text-[var(--text)]/85">best-effort automated review</strong>.
+          Unless a separate written agreement says otherwise, Seaworthy is a <strong>best-effort automated review</strong>.
           It is not a penetration test, security certification, compliance audit, or guarantee that an application is secure.
         </p>
       </LegalSection>
@@ -140,11 +140,11 @@ export default function TermsPage() {
       <LegalSection title="14. Contact">
         <p>
           Questions about these terms:{" "}
-          <a className="underline decoration-[var(--line-strong)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.contactEmail)}>
+          <a href={mailto(site.contactEmail)}>
             {site.contactEmail}
           </a>
           . Security reports:{" "}
-          <a className="underline decoration-[var(--line-strong)] underline-offset-2 hover:text-[var(--text)]" href={mailto(site.securityEmail)}>
+          <a href={mailto(site.securityEmail)}>
             {site.securityEmail}
           </a>
           .

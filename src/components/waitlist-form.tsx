@@ -29,7 +29,7 @@ export function WaitlistForm() {
   if (status === "ok") {
     return (
       <div
-        className="rounded-[6px] border border-[rgba(200,243,106,0.25)] bg-[var(--accent-dim)] px-4 py-3 text-[13px] text-[var(--accent)]"
+        className="rounded-card border border-accent/25 bg-accent/5 px-4 py-3 text-[13px] text-accent"
         role="status"
       >
         You’re on the list. We’ll email you when Full Report and Monitor launch.
@@ -75,7 +75,7 @@ export function WaitlistForm() {
         )}
       </button>
       {status === "error" && (
-        <p className="text-xs text-[#ff9696] sm:self-center" role="status">
+        <p className="text-xs text-error sm:self-center" role="status">
           Could not save email. Try again.
         </p>
       )}
