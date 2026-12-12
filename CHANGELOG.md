@@ -6,6 +6,18 @@ The format is based on Keep a Changelog, and versions follow SemVer tags (`vMAJO
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-12
+
+### Changed
+- Made Seaworthy fully free: removed Dodo Payments billing, checkout, customer portal, webhooks, subscription storage, and every Pro/upgrade gate. All accounts now get the 42-check deep scan, reports, PDFs, and scan history.
+- Added a Fast/Deep toggle to the public scan console so signed-out visitors can run deep scans without an account. Deep scans stay rate-limited to 2 per 10 minutes per user or IP; fast scans stay at 6.
+- Rewrote the landing pricing block as a single free offering, simplified the dashboard to a free-usage summary, and updated sign-up, Terms, Privacy, README, deployment, and beginner docs to match.
+- Dropped the `subscriptions` and `billing_events` tables and `users.billing_customer_id`; `db/schema.sql` removes them idempotently on existing databases.
+- Removed the `DEEP_SCAN_ENABLED`/`DEEP_SCAN_KEY` bypass and all Dodo/DEEP_SCAN environment variables.
+
+### Removed
+- `src/lib/billing.ts`, `src/lib/entitlements.ts`, `src/app/api/billing/**`, `src/components/dashboard/billing-actions.tsx`, `src/components/dashboard/checkout-banner.tsx`, and `tests/billing.test.ts`.
+
 ## [2.3.0] - 2026-12-08
 
 ### Changed

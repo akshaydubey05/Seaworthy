@@ -138,13 +138,12 @@ export async function checkDatabaseHealth() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Accounts and billing                                                       */
+/* Accounts                                                                   */
 /* -------------------------------------------------------------------------- */
 
 export type UserRow = {
   id: string;
   email: string | null;
-  billingCustomerId: string | null;
   createdAt: string;
 };
 
@@ -152,20 +151,18 @@ export async function upsertUserRecord(id: string, email: string | null): Promis
   const { rows } = await getPool().query<{
     id: string;
     email: string | null;
-    billing_customer_id: string | null;
     created_at: Date;
   }>(
     `insert into users (id, email) values ($1, $2)
      on conflict (id) do update
        set email = coalesce(excluded.email, users.email), updated_at = now()
-     returning id, email, billing_customer_id, created_at`,
+     returning id, email, created_at`,
     [id, email],
   );
   const row = rows[0];
   return {
     id: row.id,
     email: row.email,
-    billingCustomerId: row.billing_customer_id,
     createdAt: row.created_at.toISOString(),
   };
 }
@@ -174,109 +171,15 @@ export async function getUserRecord(id: string): Promise<UserRow | null> {
   const { rows } = await getPool().query<{
     id: string;
     email: string | null;
-    billing_customer_id: string | null;
     created_at: Date;
-  }>(`select id, email, billing_customer_id, created_at from users where id = $1 limit 1`, [id]);
+  }>(`select id, email, created_at from users where id = $1 limit 1`, [id]);
   const row = rows[0];
   if (!row) return null;
   return {
     id: row.id,
     email: row.email,
-    billingCustomerId: row.billing_customer_id,
     createdAt: row.created_at.toISOString(),
   };
-}
-
-export async function setBillingCustomerRecord(userId: string, customerId: string) {
-  await getPool().query(
-    `update users set billing_customer_id = $2, updated_at = now() where id = $1`,
-    [userId, customerId],
-  );
-}
-
-export async function findUserByCustomer(customerId: string): Promise<string | null> {
-  const { rows } = await getPool().query<{ id: string }>(
-    `select id from users where billing_customer_id = $1 limit 1`,
-    [customerId],
-  );
-  return rows[0]?.id ?? null;
-}
-
-export type SubscriptionRow = {
-  userId: string;
-  billingSubscriptionId: string | null;
-  billingCustomerId: string | null;
-  status: string;
-  productId: string | null;
-  currentPeriodEnd: string | null;
-  cancelAtPeriodEnd: boolean;
-};
-
-function mapSubscription(row: {
-  user_id: string;
-  billing_subscription_id: string | null;
-  billing_customer_id: string | null;
-  status: string;
-  product_id: string | null;
-  current_period_end: Date | null;
-  cancel_at_period_end: boolean;
-}): SubscriptionRow {
-  return {
-    userId: row.user_id,
-    billingSubscriptionId: row.billing_subscription_id,
-    billingCustomerId: row.billing_customer_id,
-    status: row.status,
-    productId: row.product_id,
-    currentPeriodEnd: row.current_period_end ? row.current_period_end.toISOString() : null,
-    cancelAtPeriodEnd: row.cancel_at_period_end,
-  };
-}
-
-export async function getSubscriptionRecord(userId: string): Promise<SubscriptionRow | null> {
-  const { rows } = await getPool().query(`select * from subscriptions where user_id = $1 limit 1`, [userId]);
-  return rows[0] ? mapSubscription(rows[0]) : null;
-}
-
-export async function upsertSubscriptionRecord(input: SubscriptionRow) {
-  await getPool().query(
-    `insert into subscriptions
-       (user_id, billing_subscription_id, billing_customer_id, status, product_id, current_period_end, cancel_at_period_end, updated_at)
-     values ($1,$2,$3,$4,$5,$6,$7, now())
-     on conflict (user_id) do update set
-       billing_subscription_id = excluded.billing_subscription_id,
-       billing_customer_id     = excluded.billing_customer_id,
-       status                  = excluded.status,
-       product_id              = excluded.product_id,
-       current_period_end      = excluded.current_period_end,
-       cancel_at_period_end    = excluded.cancel_at_period_end,
-       updated_at              = now()`,
-    [
-      input.userId,
-      input.billingSubscriptionId,
-      input.billingCustomerId,
-      input.status,
-      input.productId,
-      input.currentPeriodEnd,
-      input.cancelAtPeriodEnd,
-    ],
-  );
-}
-
-/** Returns true the first time an event id is seen, false for duplicates. */
-export async function recordBillingEvent(eventId: string, type: string): Promise<boolean> {
-  const { rowCount } = await getPool().query(
-    `insert into billing_events (id, type) values ($1, $2) on conflict (id) do nothing`,
-    [eventId, type],
-  );
-  return (rowCount ?? 0) > 0;
-}
-
-/**
- * Remove an idempotency marker after a failed handler so the provider's retry
- * is not mistaken for a duplicate.
- */
-export async function releaseBillingEvent(eventId: string) {
-  await getPool().query(`delete from billing_events where id = $1`, [eventId]);
 }
 
 export type ScanHistoryItem = {

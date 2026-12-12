@@ -1,6 +1,6 @@
 # Seaworthy scanner (Go)
 
-Standalone scan service. The Next.js app owns the UI, accounts, billing, reports,
+Standalone scan service. The Next.js app owns the UI, accounts, reports,
 and PDFs; this service owns scanning.
 
 Why it exists:

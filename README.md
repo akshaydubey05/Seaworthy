@@ -9,10 +9,9 @@ Seaworthy runs fast, public, deterministic checks against a URL and returns evid
 ## Current (V2.0)
 
 - **Accounts**: Clerk sign-in (Google or email), dashboard, scan history saved per user
-- **Entitlements**: Free = fast scan, reports, PDF. Pro = deep scan + account history
-- **Billing**: Dodo Payments checkout and customer portal, webhook-synced subscriptions, idempotent events
+- **Free for everyone**: fast scan, deep scan, reports, PDFs, and account history. No billing.
 - **Fast Scan**: public URL scan with 34 deterministic checks, including same-origin JS bundle secret scanning
-- **Deep Scan (Pro)**: 42 checks, 8 JS bundles, TLS expiry, SPF/DMARC, security.txt, CORS/CSP quality
+- **Deep Scan**: 42 checks, 8 JS bundles, TLS expiry, SPF/DMARC, security.txt, CORS/CSP quality
 - **Evidence-backed findings**: severity, type (exposure / signal / hardening), evidence, and plain-English fix
 - **Honest scoring**: a separate exposure score and hardening score; header gaps cannot dominate the risk score
 - **Report**: shareable report page and PDF export
@@ -42,7 +41,6 @@ Seaworthy runs fast, public, deterministic checks against a URL and returns evid
 - PostgreSQL (`pg`)
 - PDFKit
 - Clerk (accounts)
-- Dodo Payments (subscriptions, merchant of record)
 - Go 1.24 scan service (`services/scanner`)
 
 The Go service is the preferred scan engine. The TypeScript engine stays in the
@@ -79,9 +77,8 @@ npx -y clerk@latest init
 This provisions a claimable development instance and writes the keys to
 `.env.local`. Sign in locally, then claim the app in the Clerk dashboard.
 
-Billing stays disabled until `DODO_PAYMENTS_API_KEY` and
-`DODO_PAYMENTS_PRODUCT_ID` are set, so the app runs and builds without a Dodo
-Payments account.
+Deep scans are free for everyone and rate-limited per user or IP. No payment
+provider or billing account is required.
 
 ## Environment
 
@@ -89,14 +86,11 @@ See `.env.example`. The important ones:
 
 | Variable | Purpose |
 |---|---|
-| `NEXT_PUBLIC_APP_URL` | canonical site URL used in metadata, user-agent, sitemap, billing return URLs |
+| `NEXT_PUBLIC_APP_URL` | canonical site URL used in metadata, user-agent, sitemap |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | support/legal contact |
 | `NEXT_PUBLIC_SECURITY_EMAIL` | vulnerability reports |
 | `DATABASE_URL` | Postgres connection string (include `sslmode=require`) |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` / `CLERK_SECRET_KEY` | accounts (Clerk) |
-| `DODO_PAYMENTS_API_KEY` / `DODO_PAYMENTS_PRODUCT_ID` | Pro subscriptions |
-| `DODO_PAYMENTS_ENVIRONMENT` | `test_mode` or `live_mode` |
-| `DODO_PAYMENTS_WEBHOOK_KEY` | Dodo webhook signature verification |
 | `UPSTASH_REDIS_REST_URL` / `_TOKEN` | distributed rate limiting |
 | `ERROR_WEBHOOK_URL` | Slack/Discord/generic JSON error alerts |
 | `SCANNER_URL` / `SCANNER_TOKEN` | use the Go scanner service when both are set |
@@ -122,13 +116,11 @@ npm test
 - `src/app/` - pages and API routes (`/`, `/dashboard`, `/sign-in`, `/report/[id]`, `/terms`, `/privacy`, `/security`, `/api/*`)
 - `src/components/` - UI components
 - `src/lib/checks.ts` - deterministic fast-scan checks
-- `src/lib/deep-checks.ts` / `src/lib/deep.ts` - gated deep-scan checks (Pro)
+- `src/lib/deep-checks.ts` / `src/lib/deep.ts` - deep-scan checks
 - `src/lib/scan.ts` - scan orchestration, scoring, coverage, SSRF/DNS guard, JS bundle fetching (fallback engine)
 - `src/lib/scanner-client.ts` - Go scanner client, payload validation, fallback policy
 - `services/scanner/` - Go scan service (preferred engine, tests, Dockerfile)
 - `src/lib/auth.ts` - Clerk session helpers (optional at build time)
-- `src/lib/entitlements.ts` - plan rules (free vs pro, deep-scan access)
-- `src/lib/billing.ts` - Dodo Payments client, subscription mapping, webhook signatures
 - `src/lib/store.ts` - storage abstraction (Postgres or local file)
 - `src/lib/db.ts` - Postgres queries and pool
 - `src/lib/rate-limit.ts` - Upstash or in-memory rate limiting
@@ -139,10 +131,7 @@ npm test
 
 ## API
 
-- `POST /api/scan` - run a scan (`{ "url": "https://example.com", "mode": "fast" }`; `deep` requires Pro or the internal deep-scan key)
-- `POST /api/billing/checkout` - start Dodo Payments checkout (signed in)
-- `POST /api/billing/portal` - open the Dodo customer portal (signed in)
-- `POST /api/billing/webhook` - subscription sync (signature verified)
+- `POST /api/scan` - run a scan (`{ "url": "https://example.com", "mode": "fast" }`; `deep` is free and rate-limited)
 - `POST /api/waitlist` - join the waitlist (`{ "email": "you@example.com" }`)
 - `GET /api/report/[id]` - JSON report
 - `GET /api/report/[id]/pdf` - PDF report
@@ -166,10 +155,10 @@ Internal scanner API (`services/scanner`): `GET /health`, `POST /v1/scan` (token
 
 ## Important notes
 
-- Fast Scan is **best-effort automated review**. It is **not a penetration test, certification, or guarantee**.
+- Seaworthy is **best-effort automated review**. It is **not a penetration test, certification, or guarantee**.
 - Findings are classified as **exposure**, **signal**, or **hardening**. Only exposures move the risk score meaningfully; header gaps are hardening notes, not vulnerabilities. See `docs/METHODOLOGY.md`.
 - Public URLs only. Private/internal hosts, non-80/443 ports, and private DNS resolutions are blocked.
-- Deep/authenticated/runtime audits require separate sandboxed execution and are not part of V1 fast scan.
+- Fast and deep scans both read the public surface only. Authenticated and runtime audits are not part of the product.
 - The scan fetches a target once per scan and does not execute target code.
 
 ## Attribution

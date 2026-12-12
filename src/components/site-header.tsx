@@ -9,7 +9,7 @@ const links = [
   { href: "/#how", label: "How it works" },
   { href: "/#checks", label: "Checks" },
   { href: "/#report", label: "Report" },
-  { href: "/#pricing", label: "Pricing" },
+  { href: "/#pricing", label: "What's free" },
 ];
 
 export function SiteHeader() {

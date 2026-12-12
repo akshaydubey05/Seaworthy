@@ -7,8 +7,8 @@ const clerkEnabled = Boolean(
 
 /**
  * Clerk only needs to attach the session here. Authorization is checked in the
- * page/route that touches protected data (see /dashboard and /api/billing/*),
- * which is Clerk's recommended resource-based model for Next.js 16.
+ * page/route that touches protected data (see /dashboard), which is Clerk's
+ * recommended resource-based model for Next.js 16.
  */
 const withClerk = clerkEnabled ? clerkMiddleware() : null;
 

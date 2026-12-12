@@ -59,38 +59,21 @@ const receiptRows = [
   { id: "SW-027", title: "Content-Security-Policy header absent", type: "Hardening", sev: "Low", tone: "sev-low" },
 ];
 
-const plans = [
-  {
-    name: "Fast Scan",
-    price: "$0",
-    suffix: "",
-    desc: "For a quick pre-launch check.",
-    items: ["Public URL scan", "34 checks + JS bundle scan", "Exposure and hardening scores", "Shareable report + PDF", "No login required"],
-    cta: "Run fast scan",
-    href: "/#scan",
-    primary: false,
-  },
-  {
-    name: "Pro",
-    price: "$29",
-    suffix: "/mo",
-    desc: "For founders about to charge money.",
-    items: ["Everything in Fast Scan", "Deep scan: 42 checks, 8 JS bundles", "TLS expiry, SPF/DMARC, security.txt", "CORS and CSP quality checks", "Account history and saved reports"],
-    cta: "Start Pro",
-    href: "/dashboard",
-    primary: true,
-  },
-  {
-    name: "Monitor",
-    price: "$49",
-    suffix: "/mo",
-    desc: "For apps that keep changing.",
-    items: ["Scheduled deep rescans", "New and reopened alerts", "Fix verification", "History and diff (planned)"],
-    cta: "Join waitlist",
-    href: "/#waitlist",
-    primary: false,
-  },
-];
+const freePlan = {
+  desc: "No tiers, no trial, no card.",
+  items: [
+    "Fast scan: 34 deterministic checks",
+    "Deep scan: 42 checks, 8 JS bundles",
+    "TLS expiry, SPF/DMARC, security.txt",
+    "CORS and CSP quality checks",
+    "Exposure score and coverage map",
+    "Shareable report and PDF",
+    "Account history and saved reports",
+    "No account or card needed",
+  ],
+  cta: "Run a free scan",
+  href: "/#scan",
+};
 
 export default function Home() {
   return (
@@ -110,7 +93,7 @@ export default function Home() {
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href="#scan" className="btn btn-primary btn-lg">
-                  Run a fast scan <ArrowRight size={16} className="btn-icon" />
+                  Run a free scan <ArrowRight size={16} className="btn-icon" />
                 </a>
                 <a href="#report" className="btn btn-secondary btn-lg">
                   See a sample report
@@ -198,7 +181,10 @@ export default function Home() {
               </table>
             </div>
 
-            <p className="label mt-4 text-[0.8125rem]">34 checks, public surface only.</p>
+            <p className="label mt-4 text-[0.8125rem]">
+              34 checks, public surface only. The deep scan adds 42 checks, including TLS expiry, SPF/DMARC,
+              security.txt, and CORS/CSP quality.
+            </p>
           </div>
         </section>
 
@@ -347,27 +333,27 @@ export default function Home() {
         <section id="waitlist" className="section band">
           <div className="container grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <h2>Join the waitlist</h2>
-              <p className="lead mt-4">Get the full report and monitor when they launch.</p>
+              <h2>Get product updates</h2>
+              <p className="lead mt-4">Monitor is planned, not sold.</p>
               <p className="label mt-4 max-w-[36rem]">
-                Paid full reports and monitoring are in progress. Join the list and we&apos;ll use it to prioritize
-                what ships next.
+                Scheduled rescans and diffs are still in progress. Join the list and we&apos;ll email you when they
+                ship. Everything available today is already free.
               </p>
               <div className="mt-6">
                 <WaitlistForm />
               </div>
               <p className="label mt-3 text-[0.75rem]">
-                No spam. We&apos;ll only email when Full Report or Monitor is ready.
+                No spam. We&apos;ll only email about product updates.
               </p>
             </div>
             <div className="lg:col-span-5 lg:border-l lg:border-rule lg:pl-10">
               <h3 className="text-title">Before you charge money</h3>
               <p className="label mt-3 max-w-[30rem]">
-                Find the launch blockers first. Run a fast public scan now, then move to a deeper report when you need
-                proof for launch, customers, or investors.
+                Find the launch blockers first. Run the fast or deep public scan now, and keep the report as proof for
+                launch, customers, or investors.
               </p>
               <a href="#scan" className="btn btn-primary mt-6">
-                Run a fast scan <ArrowRight size={16} className="btn-icon" />
+                Run a free scan <ArrowRight size={16} className="btn-icon" />
               </a>
             </div>
           </div>
@@ -377,49 +363,42 @@ export default function Home() {
           <div className="container">
             <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
-                <h2>Start free. Pay when you need proof.</h2>
+                <h2>Every check is free.</h2>
               </div>
               <p className="label max-w-[32rem] lg:col-span-5">
-                The free scan is genuinely useful. Pro adds deeper checks and history for teams about to take real
-                traffic.
+                Run the 34-check fast scan or the 42-check deep scan. No account, no card, no upgrade.
               </p>
             </div>
 
-            <div className="mt-10 grid border-t border-rule-2 md:grid-cols-3 md:divide-x md:divide-rule">
-              {plans.map((plan) => (
-                <article key={plan.name} className="flex flex-col border-b border-rule py-8 last:border-b-0 md:border-b-0 md:px-8 md:first:pl-0 md:last:pr-0">
-                  <div className="flex items-center justify-between gap-3">
-                    <h3 className="text-title">{plan.name}</h3>
-                    {plan.primary && <span className="text-[0.8125rem] font-medium text-accent">Most useful</span>}
-                  </div>
-                  <div className="mt-4 flex items-baseline gap-1">
-                    <span className="num text-3xl leading-none text-ink">{plan.price}</span>
-                    {plan.suffix && <span className="label">{plan.suffix}</span>}
-                  </div>
-                  <p className="label mt-2">{plan.desc}</p>
-                  <ul className="mt-6 space-y-2">
-                    {plan.items.map((item) => (
-                      <li key={item} className="flex gap-2 text-[0.875rem] leading-6 text-ink-2">
-                        <span className="num text-[0.75rem] leading-6 text-accent">+</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href={plan.href}
-                    className={`btn mt-8 w-full ${plan.primary ? "btn-primary" : "btn-secondary"}`}
-                  >
-                    {plan.cta}
-                  </Link>
-                </article>
-              ))}
-            </div>
+            <div className="panel ticks mt-10 grid lg:grid-cols-12">
+              <div className="border-b border-rule p-6 lg:col-span-4 lg:border-b-0 lg:border-r lg:p-8">
+                <p className="label">Free plan</p>
+                <div className="mt-3 flex items-baseline gap-2">
+                  <span className="num text-[3rem] leading-none text-ink">$0</span>
+                  <span className="label">forever</span>
+                </div>
+                <p className="mt-2 text-[13px] leading-6 text-ink-2">{freePlan.desc}</p>
+                <Link href={freePlan.href} className="btn btn-primary mt-6 w-full">
+                  {freePlan.cta} <ArrowRight size={15} className="btn-icon" />
+                </Link>
+              </div>
 
-            <p className="label mt-5 max-w-[52rem] text-[0.75rem]">
-              Fast Scan stays free, including the report and PDF. Pro adds the deeper 42-check scan and account
-              history. Deep Scan is still a public-page scan: it is stronger than Fast Scan, but it is not a
-              penetration test and not a guarantee. Monitor is planned, not sold.
-            </p>
+              <div className="p-6 lg:col-span-8 lg:p-8">
+                <p className="label">Included</p>
+                <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+                  {freePlan.items.map((item) => (
+                    <li key={item} className="flex gap-2 text-[0.875rem] leading-6 text-ink-2">
+                      <span className="num text-[0.75rem] leading-6 text-accent">+</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="label mt-6 text-[0.75rem]">
+                  Deep Scan is still a public-page scan: stronger than Fast Scan, but not a penetration test and not a
+                  guarantee.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
       </main>

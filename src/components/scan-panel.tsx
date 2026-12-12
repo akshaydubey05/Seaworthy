@@ -41,6 +41,7 @@ const profile = [
 
 export function ScanPanel() {
   const [url, setUrl] = useState("");
+  const [mode, setMode] = useState<"fast" | "deep">("fast");
   const [loading, setLoading] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [error, setError] = useState("");
@@ -71,7 +72,7 @@ export function ScanPanel() {
       const res = await fetch("/api/scan", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url, mode: "fast" }),
+        body: JSON.stringify({ url, mode }),
       });
       const data = (await res.json()) as ScanResult | { error?: string };
       if (!res.ok) throw new Error(("error" in data && data.error) || "Scan failed.");
@@ -110,18 +111,33 @@ export function ScanPanel() {
     <div id="scan" className="panel ticks console">
       <div className="console-bar">
         <span className="label flex items-center gap-2 text-ink-2">
-          <span className="live-dot" aria-hidden="true" /> Fast scan, public surface
+          <span className="live-dot" aria-hidden="true" /> {mode === "fast" ? "Fast scan" : "Deep scan"}, public surface
         </span>
-        <span className="meta">34 checks</span>
+        <span className="meta">{mode === "fast" ? "34 checks" : "42 checks"}</span>
       </div>
 
       <div className="console-body">
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
           <div className="min-w-0 lg:col-span-7">
             <h2 className="text-title">Check an app before launch</h2>
-            <p className="label mt-2">Public URLs only. No account needed for the fast scan.</p>
+            <p className="label mt-2">Public URLs only. Both scans are free, no account needed.</p>
 
-            <form onSubmit={onSubmit} className="mt-4 grid gap-2 sm:grid-cols-[1fr_auto]">
+            <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Scan depth">
+              {([["fast", "Fast", "34"], ["deep", "Deep", "42"]] as const).map(([value, label, count]) => (
+                <button
+                  key={value}
+                  type="button"
+                  className="filter-tab min-h-11"
+                  aria-pressed={mode === value}
+                  onClick={() => setMode(value)}
+                >
+                  {label}
+                  <span className="filter-count">{count}</span>
+                </button>
+              ))}
+            </div>
+
+            <form onSubmit={onSubmit} className="mt-3 grid gap-2 sm:grid-cols-[1fr_auto]">
               <label className="sr-only" htmlFor="scan-url">App URL</label>
               <input
                 id="scan-url"
@@ -322,7 +338,7 @@ export function ScanPanel() {
 
       <div className="grid border-t border-rule sm:grid-cols-3 sm:divide-x sm:divide-rule">
         {[
-          "No login for fast scan",
+          "No login needed",
           "Evidence, not noise",
           "Built for vibe-coded apps",
         ].map((fact) => (

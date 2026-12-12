@@ -2,27 +2,16 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowUpRight, CalendarDays, Database, FileText, ShieldCheck } from "lucide-react";
-import { BillingActions } from "@/components/dashboard/billing-actions";
-import { CheckoutBanner } from "@/components/dashboard/checkout-banner";
+import { ArrowUpRight, CalendarDays, Database, FileText } from "lucide-react";
 import { DeepScanPanel } from "@/components/dashboard/deep-scan";
 import { SiteHeader } from "@/components/site-header";
 import { clerkConfigured, ensureUser, getViewer } from "@/lib/auth";
 import { isDatabaseConfigured } from "@/lib/db";
-import { getPlanState } from "@/lib/entitlements";
 import { countUserScans, listUserScans } from "@/lib/store";
 
 function formatDate(value: string | null) {
   if (!value) return "n/a";
   return new Date(value).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-}
-
-function PlanBadge({ plan }: { plan: "free" | "pro" }) {
-  return (
-    <span className={`tag ${plan === "pro" ? "tag-signal" : "tag-hardening"}`}>
-      <ShieldCheck size={11} /> {plan === "pro" ? "Pro" : "Free"}
-    </span>
-  );
 }
 
 function SetupCard() {
@@ -51,7 +40,6 @@ async function DashboardContent() {
   if (!viewer) redirect("/sign-in");
 
   await ensureUser(viewer);
-  const planState = await getPlanState(viewer.userId);
 
   const [scans, scanCount] = await Promise.all([
     listUserScans(viewer.userId, 25).catch(() => []),
@@ -69,38 +57,31 @@ async function DashboardContent() {
           <h1 className="text-[clamp(1.8rem,3.6vw,2.4rem)]">
             Welcome back{viewer.email ? `, ${viewer.email.split("@")[0]}` : ""}
           </h1>
-          <p className="label mt-2">Your scans, plan, and account history.</p>
+          <p className="label mt-2">Your scans and account history.</p>
         </div>
-        <PlanBadge plan={planState.plan} />
+        <span className="tag tag-signal">Free, all checks</span>
       </div>
-
-      <Suspense fallback={null}>
-        <CheckoutBanner />
-      </Suspense>
 
       {!dbConfigured && (
         <div className="mb-5 flex items-start gap-3 rounded-card border border-warn/25 bg-warn/5 px-4 py-3 text-[12.5px] leading-6 text-warn">
           <Database size={16} className="mt-0.5 shrink-0" />
           <span>
-            <code className="num">DATABASE_URL</code> is not set. Scan history is stored in a local file and billing
-            cannot be verified. This is fine for development only.
+            <code className="num">DATABASE_URL</code> is not set. Scan history is stored in a local file and is not
+            durable. This is fine for development only.
           </span>
         </div>
       )}
 
       <div className="grid gap-4 lg:grid-cols-12">
         <section className="panel p-6 lg:col-span-4">
-          <p className="label">Your plan</p>
+          <p className="label">Your account</p>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="num text-[2rem] leading-none text-ink">{planState.plan === "pro" ? "$29" : "$0"}</span>
+            <span className="num text-[2rem] leading-none text-ink">$0</span>
             <span className="label text-[12px]">/month</span>
           </div>
           <p className="mt-2 text-[13px] leading-6 text-ink-2">
-            {planState.plan === "pro"
-              ? planState.cancelAtPeriodEnd
-                ? `Pro access ends ${formatDate(planState.currentPeriodEnd)}.`
-                : `Renews ${formatDate(planState.currentPeriodEnd)}.`
-              : "Fast scans, reports, and PDFs. Upgrade for deep scans and account history."}
+            Every check is free: the 34-check fast scan, the 42-check deep scan, reports, and PDFs. No card, no
+            upgrade.
           </p>
 
           <div className="mt-4 grid gap-2 text-[12px] text-ink-2">
@@ -112,19 +93,9 @@ async function DashboardContent() {
             </span>
           </div>
 
-          <div className="mt-5">
-            <BillingActions
-              plan={planState.plan}
-              billingConfigured={planState.billingConfigured}
-              hasCustomer={Boolean(planState.status)}
-            />
-            {planState.status === "past_due" && (
-              <p className="mt-3 text-[0.75rem] leading-5 text-warn">
-                The last payment failed. Pro stays on for a short grace period, so update your card in the billing
-                portal.
-              </p>
-            )}
-          </div>
+          <p className="mt-5 text-[0.75rem] leading-5 text-ink-2">
+            Deep scans are limited to a few per 10 minutes to keep the service available for everyone.
+          </p>
         </section>
 
         <section className="panel p-6 lg:col-span-8">
@@ -193,7 +164,7 @@ async function DashboardContent() {
         </section>
 
         <div className="lg:col-span-12">
-          <DeepScanPanel enabled={planState.plan === "pro"} />
+          <DeepScanPanel />
         </div>
       </div>
     </>

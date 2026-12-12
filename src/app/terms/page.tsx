@@ -48,16 +48,15 @@ export default function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="4. Accounts, paid features, and billing">
+      <LegalSection title="4. Accounts and free use">
         <p>
-          Some features require an account. Accounts are provided through Clerk, and paid subscriptions are processed
-          by Dodo Payments as merchant of record. If you purchase a paid plan, the price, scope, and renewal terms shown
-          at checkout apply.
+          Some features require an account. Accounts are provided through Clerk. Seaworthy is free to use, including
+          the fast scan, deep scan, reports, PDFs, and account history. We do not charge for access and do not collect
+          payment details.
         </p>
         <p>
-          Pro is a recurring subscription (currently $29/month) that renews automatically until canceled. You can cancel
-          at any time from the billing portal; access continues until the end of the paid period. Unless required by law
-          or stated otherwise, payments are non-refundable once a report or audit has been delivered.
+          To keep the service available for everyone, scans are rate-limited per user or network. We may adjust those
+          limits or pause access if usage appears abusive.
         </p>
         <p>
           You are responsible for keeping account credentials secure and for activity under your account.
@@ -103,8 +102,7 @@ export default function TermsPage() {
         <p>
           To the maximum extent permitted by law, {site.companyName} will not be liable for indirect, incidental,
           special, consequential, or punitive damages, or for lost profits, revenue, data, or goodwill. Our aggregate
-          liability for claims relating to the service will not exceed the greater of the amount you paid us in the
-          twelve months before the claim or USD 100.
+          liability for claims relating to the service will not exceed USD 100.
         </p>
       </LegalSection>
 

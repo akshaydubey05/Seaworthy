@@ -17,13 +17,13 @@ async function SignUpContent() {
     <AuthShell
       title="Ship with"
       accent="receipts."
-      description="Create an account to save reports, track scan history, and upgrade when you need deep checks before launch."
+      description="Create an account to save reports and track scan history. Every check is free."
       aside={
         <ul className="divide-y divide-rule">
           {[
             ["01", "Save scan history to your account"],
             ["02", "Download shareable PDF reports"],
-            ["03", "Use Pro deep scans when ready"],
+            ["03", "Run fast and deep scans, free"],
           ].map(([index, item]) => (
             <li key={index} className="flex gap-4 py-2.5 text-[12.5px] text-ink-2 first:pt-0 last:pb-0">
               <span className="num text-[11px] leading-5 text-muted">{index}</span>

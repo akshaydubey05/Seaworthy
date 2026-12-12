@@ -59,13 +59,11 @@ postgresql://seaworthy_user:Abc123pass@ep-cool-name.us-east-2.aws.neon.tech/neon
    | Name | Value | Notes |
    |---|---|---|
    | `DATABASE_URL` | your Postgres URL | required for durable storage |
-   | `NEXT_PUBLIC_SITE_URL` | `https://your-domain.com` | use Vercel URL first if no domain |
+   | `NEXT_PUBLIC_APP_URL` | `https://your-domain.com` | use Vercel URL first if no domain |
    | `NEXT_PUBLIC_CONTACT_EMAIL` | your email | shown on legal pages |
    | `NEXT_PUBLIC_SECURITY_EMAIL` | security email | for vulnerability reports |
    | `NEXT_PUBLIC_COMPANY_NAME` | your name/company | legal pages |
    | `NEXT_PUBLIC_JURISDICTION` | e.g. `Delhi, India` | legal pages |
-   | `DEEP_SCAN_ENABLED` | `false` initially | enable only when paid key/billing is ready |
-   | `DEEP_SCAN_KEY` | long random secret | only if deep scan enabled |
 
 6. Click **Deploy**.
 7. After deploy, run the schema against production DB once (from your machine):
@@ -85,7 +83,7 @@ postgresql://seaworthy_user:Abc123pass@ep-cool-name.us-east-2.aws.neon.tech/neon
 1. In Vercel project > **Settings > Domains**, add your domain.
 2. Vercel shows DNS records. Add them at your domain registrar (Namecheap/GoDaddy/Cloudflare).
 3. Wait for DNS to propagate.
-4. Update `NEXT_PUBLIC_SITE_URL` to the real domain and redeploy.
+4. Update `NEXT_PUBLIC_APP_URL` to the real domain and redeploy.
 
 ## 3. Tests
 
@@ -197,11 +195,11 @@ go test ./...
 
 Production: deploy the Dockerfile to Fly.io/Render/Railway/Cloud Run, set the same
 `SCANNER_TOKEN` on both sides, and set `SCANNER_URL` in Vercel. Full steps:
-`DEPLOYMENT.md` section 10 and `services/scanner/README.md`.
+`DEPLOYMENT.md` section 9 and `services/scanner/README.md`.
 
-## 8. Accounts and billing (plain language)
+## 8. Accounts and free scans (plain language)
 
-V2 adds two paid services. Both have free tiers, so you can start without a card.
+Seaworthy is free to use. Accounts are optional and only add saved scan history.
 
 ### Clerk = accounts (who is signed in)
 
@@ -223,56 +221,19 @@ and handles Google sign-in, so this codebase never touches raw passwords.
 
 Without Clerk keys the site still runs; `/dashboard` explains what is missing.
 
-### Dodo Payments = payments (who is paying)
-
-Dodo Payments is a **merchant of record**: it hosts the checkout page, stores
-card details, calculates and remits sales tax/VAT, and sends invoices. Card data
-never touches Seaworthy.
-
-1. Create a Dodo Payments account and stay in **Test mode**.
-2. Create a product "Seaworthy Pro" with a recurring **$29/month** price. Set
-   the subscription period longer than the billing frequency (for example a
-   20-year period billed monthly); if they match, Dodo expires the subscription
-   after one cycle instead of renewing it.
-3. Put the API key and product id in `.env.local`:
-
-   ```bash
-   DODO_PAYMENTS_API_KEY=dodo_test_...
-   DODO_PAYMENTS_PRODUCT_ID=pdt_...
-   DODO_PAYMENTS_ENVIRONMENT=test_mode
-   ```
-
-4. Add a webhook endpoint pointing at your tunnel (Dodo cannot reach
-   `localhost`). Start a tunnel, then set the URL in **Developer → Webhooks**:
-
-   ```bash
-   npx localtunnel --port 3000
-   # https://<tunnel>.loca.lt/api/billing/webhook
-   ```
-
-   Subscribe to the `subscription.*` events and copy the signing key
-   (`whsec_...`) into `DODO_PAYMENTS_WEBHOOK_KEY`, then restart dev.
-5. Sign in, open `/dashboard`, click **Upgrade to Pro**, and pay with a Dodo
-   test card. The dashboard flips to Pro when the webhook arrives.
-6. When ready, create the same product in live mode and swap the values in
-   Vercel (`dodo_live_...` key, `DODO_PAYMENTS_ENVIRONMENT=live_mode`).
-
-Billing needs `DATABASE_URL`, because subscriptions are stored in Postgres. If
-the API key or product id is missing, upgrades are disabled with a clear message
-instead of failing silently.
-
-### What each plan gets
+### What everyone gets
 
 | Plan | What works |
 |---|---|
-| Free (signed out or in) | fast scan, report page, PDF |
-| Pro ($29/mo) | everything free, plus deep scan and scan history on the dashboard |
-| Monitor ($49/mo) | not built yet; the waitlist is honest about it |
+| Free (signed out or in) | 34-check fast scan, 42-check deep scan, report page, PDF |
+| Free account | everything above, plus scan history on the dashboard |
 
-## 9. Privacy and payments update (V2)
+Deep scans are limited to 2 per 10 minutes per signed-in user or IP; fast scans
+are limited to 6 per 10 minutes. No payment provider is needed.
 
-Because V2 now processes accounts and payments, the Privacy Policy must name
-Clerk and Dodo Payments as processors, and the Terms should describe the
-$29/month subscription, renewal, and cancellation. Both pages already mention
-them; read them and make sure they match what you actually do. Section 6 above
-still applies: this is a draft, not legal advice.
+## 9. Privacy update (V2)
+
+The Privacy Policy must name Clerk as the authentication processor. There is no
+payment processor, because Seaworthy does not charge users. Read `/terms` and
+`/privacy` and make sure they match what you actually do. Section 6 above still
+applies: this is a draft, not legal advice.

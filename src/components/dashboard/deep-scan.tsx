@@ -2,10 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowRight, ExternalLink, Loader2, LockKeyhole } from "lucide-react";
+import { ArrowRight, ExternalLink, Loader2 } from "lucide-react";
 import type { ScanResult } from "@/lib/scan";
 
-export function DeepScanPanel({ enabled }: { enabled: boolean }) {
+export function DeepScanPanel() {
   const router = useRouter();
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
@@ -34,31 +34,11 @@ export function DeepScanPanel({ enabled }: { enabled: boolean }) {
     }
   }
 
-  if (!enabled) {
-    return (
-      <div className="panel ticks">
-        <div className="console-bar">
-          <span className="meta">deep_scan</span>
-          <span className="meta text-accent">Pro</span>
-        </div>
-        <div className="p-5 sm:p-6">
-          <h2 className="flex items-center gap-2 text-[1.15rem]">
-            <LockKeyhole size={16} className="text-accent" /> Included in Pro
-          </h2>
-          <p className="mt-2 text-[12.5px] leading-6 text-ink-2">
-            42 checks, 8 JS bundles, TLS expiry, SPF/DMARC, CORS and CSP quality. Upgrade above to use it for this
-            account.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="panel ticks">
       <div className="console-bar">
         <span className="meta">deep_scan, public surface</span>
-        <span className="meta text-accent">Pro</span>
+        <span className="meta text-accent">42 checks</span>
       </div>
       <div className="p-5 sm:p-6">
         <h2 className="mb-4 text-[1.15rem]">Run a deeper check</h2>

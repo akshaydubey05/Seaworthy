@@ -29,11 +29,6 @@ export default function PrivacyPage() {
           authentication provider (Clerk) processes your email address, sign-in method, and session cookies. We store
           your account identifier, email address, and the scans you run while signed in.
         </p>
-        <p>
-          <strong>Billing data.</strong> Paid subscriptions are processed by Dodo
-          Payments, a merchant of record. We receive a customer identifier and subscription status (plan, renewal date,
-          cancellation state). We never receive or store card numbers or CVC codes.
-        </p>
       </LegalSection>
 
       <LegalSection title="2. How we use data">
@@ -43,7 +38,7 @@ export default function PrivacyPage() {
           <li>maintain receipts and let you revisit reports;</li>
           <li>prevent abuse, enforce rate limits, and secure the service;</li>
           <li>debug failures and improve detection quality;</li>
-          <li>contact you about the waitlist or paid features you requested; and</li>
+          <li>contact you about the waitlist or product updates you requested; and</li>
           <li>comply with legal obligations.</li>
         </ul>
         <p>We do not sell personal information.</p>
@@ -59,10 +54,9 @@ export default function PrivacyPage() {
 
       <LegalSection title="4. Sharing and subprocessors">
         <p>
-          We use service providers for hosting, database storage, authentication (Clerk), payments (Dodo Payments),
-          rate limiting, error monitoring, and email delivery. They process data on our behalf under appropriate terms.
-          We may also disclose data if required by law, to protect rights and safety, or as part of a merger or
-          acquisition.
+          We use service providers for hosting, database storage, authentication (Clerk), rate limiting, error
+          monitoring, and email delivery. They process data on our behalf under appropriate terms. We may also disclose
+          data if required by law, to protect rights and safety, or as part of a merger or acquisition.
         </p>
         <p>
           A current list of subprocessors is available on request. We do not share scan targets with advertisers.
@@ -72,8 +66,8 @@ export default function PrivacyPage() {
       <LegalSection title="5. Retention">
         <p>
           Scan records and reports are retained for up to 90 days by default, unless a longer period is needed for a
-          paid report, security investigation, or legal obligation. Waitlist emails are retained until you unsubscribe
-          or ask us to delete them. Technical logs are retained for up to 30 days.
+          security investigation or legal obligation. Waitlist emails are retained until you unsubscribe or ask us to
+          delete them. Technical logs are retained for up to 30 days.
         </p>
       </LegalSection>
 
